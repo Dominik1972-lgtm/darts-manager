@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Darts Manager – Ultimate Edition 3.19</title>
+<title>Darts Manager – Ultimate Edition 3.41</title>
 
 <style>
 
@@ -210,6 +210,108 @@ body[data-theme="dark"] a{color:#8ebcff}
 .theme-choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .theme-choice button[aria-pressed="true"]{outline:3px solid var(--green);outline-offset:2px}
 
+
+/* Mobile navigation and compact, expandable sections */
+@media(max-width:700px){
+ nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:7px;padding:9px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ nav button{flex:0 0 auto;min-height:44px;padding:11px 14px}
+ main{margin:12px auto;padding:0 10px}
+ .card{padding:14px;margin-bottom:11px;border-radius:11px}
+ .mobile-fold{display:block;margin:0 0 10px;border:1px solid var(--border);border-radius:12px;background:#fff;overflow:clip;box-shadow:0 2px 7px #00000008}
+ .mobile-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:13px 15px;font-weight:800;cursor:pointer;touch-action:manipulation;color:#202326}
+ .mobile-fold>summary::-webkit-details-marker{display:none}
+ .mobile-fold>summary:after{content:'＋';font-size:20px;color:var(--red);font-weight:900}
+ .mobile-fold[open]>summary:after{content:'−'}
+ .mobile-fold>.card{border:0;border-radius:0;box-shadow:none;margin:0;padding:13px;border-top:1px solid var(--border)}
+ .mobile-fold>.card>h3:first-child{display:none}
+ .mobile-fold>.card .grid{grid-template-columns:1fr}
+ .mobile-fold>.card .actions .btn{min-height:44px}
+ #careerNextMatchModal{padding:10px;align-items:center;justify-content:center}
+ .career-next-card{width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;padding:20px 15px;border-radius:16px}
+ .career-next-players{font-size:clamp(21px,6vw,29px);margin:12px 0}
+ .career-next-card .actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+ .career-next-card .actions .btn{width:100%;min-height:50px;font-size:16px}
+ #careerEvent .career-event-controls{position:sticky;top:6px;z-index:8;background:#fff;padding:9px;border:1px solid var(--border);border-radius:10px;box-shadow:0 3px 12px #0002}
+ #careerEvent .career-user-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:6px;z-index:8;background:#fff;padding:9px;border:1px solid var(--border);border-radius:10px;box-shadow:0 3px 12px #0002}
+ #careerEvent .career-user-actions .btn{min-height:48px;padding:10px 7px;white-space:normal}
+ #careerEvent .career-bracket{max-height:38vh;overflow:auto;overscroll-behavior:contain}
+ .modal-head{top:-13px}
+}
+@media(min-width:701px){.mobile-fold{display:block}.mobile-fold>summary{display:none}}
+
+
+
+/* 3.27 – mobile-first live match and training interface */
+.game-input-card{position:relative}
+.visit-validation{font-size:12px;min-height:18px;margin:6px 0 10px;color:var(--muted)}
+.visit-validation.invalid{color:#e0525d;font-weight:700}
+.visit-validation.valid{color:var(--green);font-weight:700}
+.submit-visit-button{min-height:50px;font-size:16px;width:100%;margin-top:8px}
+.game-extra-options{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+.game-extra-options>summary{cursor:pointer;font-weight:800;padding:10px 0;list-style:none}
+.game-extra-options>summary::-webkit-details-marker{display:none}
+.game-extra-options>summary:after{content:'＋';float:right;color:var(--red);font-size:20px}
+.game-extra-options[open]>summary:after{content:'−'}
+.game-extra-content{padding-top:6px}
+
+@media(max-width:700px){
+ body{font-size:15px}
+ header{padding:10px 13px;gap:8px}
+ header h1{font-size:18px}
+ header small{font-size:11px}
+ #headerPlayer{font-size:11px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ main{margin:8px auto;padding:0 8px}
+ .page.active>h2{font-size:21px;margin:4px 2px 12px}
+ .page .card{padding:12px;margin-bottom:9px;border-radius:13px}
+ .page .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .page label{margin:9px 0 5px;font-size:13px}
+ .page input,.page select,.page textarea{font-size:16px;min-height:46px;padding:11px}
+ .page .btn{min-height:46px;padding:11px 13px;font-size:14px}
+ .page .actions{display:grid;grid-template-columns:1fr;gap:8px}
+ .page .actions .btn{width:100%}
+ #game.page.active>h2{display:none}
+ #game .scoreboard{padding:11px;border-radius:15px;margin-bottom:9px;position:relative}
+ #game .game-info{font-size:12px;margin-bottom:9px;gap:5px}
+ #game .scoreboard-grid{gap:8px}
+ #game .scorebox{padding:12px 5px;border-radius:12px;min-width:0}
+ #game .scorebox .name{font-size:12px;line-height:1.25;min-height:30px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+ #game .scorebox .score{font-size:clamp(48px,15vw,68px);line-height:1;font-weight:900;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+ #game .scorebox .small-info{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+ #game .scorebox.active-turn{outline:3px solid var(--green);box-shadow:0 0 0 2px #26966b33}
+ #game .game-input-card{padding:13px;border:1px solid var(--green);box-shadow:0 4px 16px #00000018}
+ #game #turnTitle{font-size:18px;margin-bottom:4px}
+ #game #turnDescription{font-size:13px;margin:4px 0 8px}
+ #game label[for="visitInput"]{font-size:13px;margin:7px 0 5px}
+ #game #visitInput{height:66px;font-size:30px;font-weight:900;text-align:center;letter-spacing:1px;border:2px solid var(--green);border-radius:12px}
+ #game .visit-validation{font-size:11px;margin:5px 0 6px;min-height:16px}
+ #game .quick-scores{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+ #game .quick-score{min-height:47px;font-size:17px;border-radius:10px;padding:7px 3px}
+ #game .quick-score small{font-size:9px}
+ #game .submit-visit-button{font-size:16px;min-height:54px;border-radius:12px}
+ #game #openDartsButton{width:100%;min-height:46px}
+ #game .game-extra-options{margin-top:12px}
+ #game .game-extra-options>summary{font-size:14px;padding:12px 2px}
+ #game .game-extra-content hr{margin:12px 0}
+ #game .game-extra-content h3{font-size:15px}
+ #game .game-history-card{padding:11px}
+ #game .game-history-card h3{font-size:16px}
+ #game .log{max-height:160px;font-size:12px}
+ #game .modal-panel{padding:14px;max-height:88dvh}
+ #training.page.active>h2{font-size:21px}
+ #training .training-target{font-size:clamp(52px,18vw,82px);padding:16px 8px;margin:8px 0;border-radius:14px;font-weight:900}
+ #training #trainingGame{border:1px solid var(--green);box-shadow:0 4px 16px #00000018}
+ #training #trainingTitle{font-size:19px}
+ #training #trainingStatus,#training #trainingInstruction{font-size:13px;line-height:1.4}
+ #training #trainingInput{height:60px;font-size:27px;font-weight:900;text-align:center}
+ #training #trainingInputArea .actions{grid-template-columns:1fr 1fr}
+ #training #trainingInputArea .actions .btn{font-size:13px;padding:10px 6px}
+ #training .mobile-fold>summary{font-size:14px}
+ .mobile-fold{background:var(--card,#fff)}
+ body[data-theme="dark"] .mobile-fold{background:#20242c}
+ body[data-theme="dark"] .mobile-fold>summary{color:#edf0f5}
+ body[data-theme="dark"] .mobile-fold>.card{background:#20242c;color:#edf0f5}
+}
+
 </style>
 
 </head>
@@ -224,7 +326,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
   <h1>🎯 Darts Manager</h1>
 
-  <small>Ultimate Edition 3.10</small>
+  <small>Ultimate Edition 3.41</small>
 
  </div>
 
@@ -256,9 +358,7 @@ body[data-theme="dark"] a{color:#8ebcff}
  <button onclick="showPage('settings',this)">Einstellungen</button>
 
 </nav>
-<div class="card" style="max-width:1200px;margin:14px auto 0;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
- <strong>Globale Gegnerstärke</strong> <label for="globalOpponentAvg">Gegner-Average:</label> <select id="globalOpponentAvg" aria-label="Gegner-Average-Bereich" onchange="setGlobalOpponentAverage(this.value)" style="min-width:130px"><option value="30">30–35</option><option value="35">35–40</option><option value="40">40–45</option><option value="45">45–50</option><option value="50">50–55</option><option value="55">55–60</option><option value="60">60–65</option><option value="65">65–70</option><option value="70" selected>70–75</option><option value="75">75–80</option><option value="80">80–85</option><option value="85">85–90</option><option value="90">90–95</option><option value="95">95–100</option><option value="100">100–105</option><option value="105">105–110</option></select> <span>Aktueller Bereich: <strong id="globalOpponentAvgLabel">70–75</strong></span> <small class="muted">Jeder Gegner erhält pro Partie einen zufälligen Average innerhalb dieses Bereichs. Gilt in allen Spielmodi und Simulationen.</small>
-</div>
+
 
 <main>
 
@@ -346,7 +446,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
      <option value="leg">Leg-Modus</option>
 
-     <option value="set">Set-Modus</option>
+     <option value="set">Satz-Modus</option>
 
     </select>
 
@@ -374,7 +474,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
    <div>
 
-    <label for="legsToWin">Legs / Sets (Best of)</label>
+    <label for="legsToWin">Legs / Sätze (Best of)</label>
 
     <input id="legsToWin" type="number" min="1" max="99" value="5">
 
@@ -382,7 +482,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
    <div>
 
-    <label for="legsPerSet">Legs pro Set (Best of)</label>
+    <label for="legsPerSet">Legs pro Satz (Best of)</label>
 
     <input id="legsPerSet" type="number" min="1" max="15" value="3">
 
@@ -440,9 +540,13 @@ body[data-theme="dark"] a{color:#8ebcff}
 
    <select id="opponentSelect"></select>
 
-   <label for="opponentAvg">Spielstärke: <span id="avgLabel">50</span></label>
+   <label for="opponentAvgOverride">Manuelle Vorgabe für diesen Gegner</label>
 
-   <input id="opponentAvg" type="range" min="20" max="110" value="50" oninput="document.getElementById('avgLabel').textContent=this.value">
+   <select id="opponentAvgOverride" aria-label="Manuelle Average-Vorgabe für diesen Gegner">
+    <option value="auto" selected>Automatisch (Spielerstärke berücksichtigen)</option>
+    <option value="30">30–35</option><option value="35">35–40</option><option value="40">40–45</option><option value="45">45–50</option><option value="50">50–55</option><option value="55">55–60</option><option value="60">60–65</option><option value="65">65–70</option><option value="70">70–75</option><option value="75">75–80</option><option value="80">80–85</option><option value="85">85–90</option><option value="90">90–95</option><option value="95">95–100</option><option value="100">100–105</option><option value="105">105–110</option>
+   </select>
+   <p class="muted">Automatisch berücksichtigt das allgemeine Niveau und die individuelle Spielerstärke. Eine manuelle Vorgabe überschreibt beides.</p>
 
   </div>
 
@@ -475,7 +579,7 @@ body[data-theme="dark"] a{color:#8ebcff}
  <div id="careerDashboard"></div>
  <div class="card"><h3>📰 Karriere-News</h3><div id="careerNews"></div></div>
  <div id="careerEvent"></div>
- <div class="card"><h3>🌍 Gesamt-Weltrangliste deiner Karriere</h3><div id="careerWorldRank"></div></div>
+ <div class="card" id="careerWorldRankCard"><h3>🌍 Allgemeine PDC Order of Merit – Gesamtweltrangliste</h3><div id="careerWorldRank"></div></div>
  <div class="grid">
   <div class="card"><h3>Players Championship Rangliste</h3><div id="careerProRank"></div></div>
   <div class="card"><h3>European Tour Rangliste</h3><div id="careerEtRank"></div></div>
@@ -523,25 +627,30 @@ body[data-theme="dark"] a{color:#8ebcff}
 
  </div>
 
- <div class="card">
+ <div class="card game-input-card">
 
   <h3 id="turnTitle">Aufnahme</h3>
 
   <p id="turnDescription" class="muted"></p>
 
   <div id="doubleDartsWrap" style="display:none;margin:10px 0;padding:12px;border:1px solid var(--border,#ddd);border-radius:10px">
-   <label for="doubleDartsInput">Wie viele Darts hast du auf Doppel geworfen?</label>
-   <select id="doubleDartsInput"><option value="0">0 Darts</option><option value="1">1 Dart</option><option value="2">2 Darts</option><option value="3">3 Darts</option></select>
-   <small class="muted">Bei jedem möglichen Finish (bis 170 Rest) eintragen. Bei einem Checkout zählt der letzte Dart ebenfalls als Doppelversuch.</small>
+   <label for="doubleDartsInput">Wie viele Darts hast du tatsächlich auf Doppel geworfen?</label>
+   <select id="doubleDartsInput" onchange="updateDoubleHitControls()"><option value="" selected disabled>Bitte auswählen</option><option value="0">0 Darts</option><option value="1">1 Dart</option><option value="2">2 Darts</option><option value="3">3 Darts</option></select>
+   <div id="doubleHitDartWrap" style="display:none;margin-top:10px">
+    <label for="doubleHitDartInput">Mit welchem Dart hast du das Doppel getroffen?</label>
+    <select id="doubleHitDartInput"><option value="" selected disabled>Bitte auswählen</option><option value="1">Mit dem 1. Dart auf Doppel</option><option value="2">Mit dem 2. Dart auf Doppel</option><option value="3">Mit dem 3. Dart auf Doppel</option></select>
+   </div>
+   <small class="muted">Die Abfrage erscheint nur, wenn du mit deiner Aufnahme tatsächlich bis zu einem möglichen Doppel kommen konntest. Beim Checkout zählt der Treffer-Dart als Doppelversuch.</small>
   </div>
 
   <label for="visitInput">Aufnahme (0–180)</label>
 
-  <input id="visitInput" type="number" min="0" max="180" placeholder="z. B. 100" onkeydown="if(event.key==='Enter')submitVisit()">
+  <input id="visitInput" type="number" min="0" max="180" inputmode="numeric" placeholder="z. B. 100" oninput="validateVisitInput()" onkeydown="if(event.key==='Enter')submitVisit()">
+  <p id="visitValidation" class="visit-validation" aria-live="polite">Gib deine drei-Dart-Aufnahme ein.</p>
 
   <div id="quickScores" class="quick-scores" aria-label="Deine häufigsten Aufnahmen"></div>
 
-  <button class="btn green" onclick="submitVisit()">Aufnahme bestätigen · Enter</button>
+  <button id="submitVisitButton" class="btn green submit-visit-button" onclick="submitVisit()" disabled>Aufnahme bestätigen</button>
 
   <div class="actions" style="margin-top:12px">
    <button class="btn" id="openDartsButton" onclick="openDartsModal()">🎯 Einzelne Darts eintragen</button>
@@ -564,6 +673,9 @@ body[data-theme="dark"] a{color:#8ebcff}
    </div>
   </div>
 
+  <details class="game-extra-options">
+   <summary>Checkout & weitere Optionen</summary>
+   <div class="game-extra-content">
   <hr>
 
   <h3>Letzter Dart beim Auschecken</h3>
@@ -589,10 +701,12 @@ body[data-theme="dark"] a{color:#8ebcff}
   <h3>Checkout-Wege</h3>
 
   <div id="checkoutArea" class="muted"></div>
+   </div>
+  </details>
 
  </div>
 
- <div class="card">
+ <div class="card game-history-card">
 
   <h3>Spielverlauf</h3>
 
@@ -730,7 +844,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
    <div><label for="tournamentBestOf" id="tournamentBestOfLabel">Legs (Best of)</label><input id="tournamentBestOf" type="number" min="1" max="99" value="5"></div>
 
-   <div><label for="tournamentSets" id="tournamentSetsLabel">Legs pro Set (Best of)</label><input id="tournamentSets" type="number" min="1" max="15" value="3"></div>
+   <div><label for="tournamentSets" id="tournamentSetsLabel">Legs pro Satz (Best of)</label><input id="tournamentSets" type="number" min="1" max="15" value="3"></div>
 
   </div>
 
@@ -806,7 +920,7 @@ body[data-theme="dark"] a{color:#8ebcff}
   <div class="divider"></div>
   <h3>Eigene Liga erstellen</h3>
 
-  <label for="leagueName">Lig-Name</label>
+  <label for="leagueName">Liga-Name</label>
 
   <input id="leagueName" placeholder="z. B. NoManGer Liga">
 
@@ -818,7 +932,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
    <div><label for="leagueBestOf">Legs (Best of)</label><input id="leagueBestOf" type="number" min="1" max="99" value="5"></div>
 
-   <div><label for="leagueSets">Legs pro Set (Best of)</label><input id="leagueSets" type="number" min="1" max="15" value="3"></div>
+   <div><label for="leagueSets">Legs pro Satz (Best of)</label><input id="leagueSets" type="number" min="1" max="15" value="3"></div>
 
   </div>
 
@@ -915,6 +1029,13 @@ body[data-theme="dark"] a{color:#8ebcff}
 
  <h2>Einstellungen</h2>
 
+ <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <h3 style="width:100%;margin-bottom:0">🎯 Allgemeines Gegner-Niveau</h3>
+  <label for="globalOpponentAvg">Grundbereich:</label>
+  <select id="globalOpponentAvg" aria-label="Gegner-Average-Bereich" onchange="setGlobalOpponentAverage(this.value)" style="min-width:130px"><option value="30">30–35</option><option value="35">35–40</option><option value="40">40–45</option><option value="45">45–50</option><option value="50">50–55</option><option value="55">55–60</option><option value="60">60–65</option><option value="65">65–70</option><option value="70" selected>70–75</option><option value="75">75–80</option><option value="80">80–85</option><option value="85">85–90</option><option value="90">90–95</option><option value="95">95–100</option><option value="100">100–105</option><option value="105">105–110</option></select>
+  <span>Aktueller Bereich: <strong id="globalOpponentAvgLabel">70–75</strong></span>
+  <small class="muted">Dieser Grundbereich gilt global. Die individuelle Spielerstärke verschiebt ihn automatisch; manuelle Gegner-Vorgaben haben Vorrang. Durchschnittswerte sind auf 110 begrenzt.</small>
+ </div>
  <div class="card">
   <h3>🎨 Erscheinungsbild</h3>
   <p class="muted">Wähle, wie der Darts Manager aussehen soll. Deine Auswahl wird auf diesem Gerät gespeichert.</p>
@@ -950,6 +1071,7 @@ body[data-theme="dark"] a{color:#8ebcff}
    <button class="btn" onclick="quickSaveSlot()">Schnellspeichern</button>
   </div>
   <div id="saveSlotList" style="margin-top:14px"></div>
+  <p id="storageUsageInfo" class="muted" style="font-size:12px;margin-top:12px">Speichernutzung wird berechnet …</p>
   <p class="muted" style="font-size:12px">Zusätzlich wird dein aktueller Stand automatisch im Browser gesichert. Für einen Gerätewechsel kannst du weiterhin „Daten exportieren“ verwenden.</p>
  </div>
 
@@ -967,7 +1089,7 @@ body[data-theme="dark"] a{color:#8ebcff}
 
 </main>
 
-<footer>Darts Manager – Ultimate Edition 3.19</footer>
+<footer>Darts Manager – Ultimate Edition 3.41</footer>
 
 
 
@@ -984,6 +1106,7 @@ const CAREER_SLOTS_KEY="dartsManagerUltimate316CareerSlots";
 const AUTO_KEY="dartsManagerUltimate317Auto";
 const LEGACY_KEY="dartsManagerUltimate30";
 const THEME_KEY="dartsManagerUltimateTheme";
+const OPPONENT_RANGE_KEY="dartsManagerOpponentAvgRange";
 function setAppTheme(theme){
  const selected=theme==="dark"?"dark":"light";
  document.body.dataset.theme=selected;
@@ -1207,6 +1330,115 @@ function emptyData(){
 
 
 
+function compactPdcArchive(archive){
+ const source=Array.isArray(archive?.careerResults)?archive.careerResults:[];
+ const totals=new Map();
+ for(const r of source){
+  if(!r||typeof r!=="object")continue;
+  const id=String(r.id||r.name||r.playerName||"unknown");
+  let row=totals.get(id);
+  if(!row){row={id,name:r.name||r.playerName||"Unbekannt",country:r.country||"Unbekannt",points:0,titles:0,events:0,aggregate:true};totals.set(id,row);}
+  row.name=r.name||r.playerName||row.name;
+  row.country=r.country||row.country;
+  if(r.aggregate){row.points+=Number(r.points)||0;row.titles+=Number(r.titles)||0;row.events+=Number(r.events)||0;}
+  else{row.points+=Number(r.points)||0;row.titles+=Number(r.tier)===0?1:0;row.events++;}
+ }
+ archive.careerResults=[...totals.values()];
+ archive.eventWinners=Array.isArray(archive.eventWinners)?archive.eventWinners:[];
+ archive.seasons=Array.isArray(archive.seasons)?archive.seasons:[];
+ archive.retirements=Array.isArray(archive.retirements)?archive.retirements:[];
+ return archive;
+}
+function compactCareerData(c){
+ if(!c||typeof c!=="object")return c;
+ if(!Array.isArray(c.formHistory))c.formHistory=[];
+ if(!c.careerStats||typeof c.careerStats!=="object"||c.careerStatsVersion!==1){
+  const stats={};
+  for(const r of c.formHistory){if(!r)continue;const id=String(r.id||r.name||"unknown");const row=stats[id]||(stats[id]={id,name:r.name||"Unbekannt",country:r.country||"Unbekannt",points:0,titles:0,events:0});row.points+=Number(r.points)||0;row.events++;if(Number(r.tier)===0)row.titles++;row.name=r.name||row.name;row.country=r.country||row.country;}
+  c.careerStats=stats;c.careerStatsVersion=1;
+ }
+ c.oomPlayers=c.oomPlayers&&typeof c.oomPlayers==="object"?c.oomPlayers:{};
+ c.oomHistory=c.oomHistory&&typeof c.oomHistory==="object"&&!Array.isArray(c.oomHistory)?c.oomHistory:{};
+ // Einmalige Übernahme der bisherigen ausführlichen Order-of-Merit-Zeilen.
+ if(c.oomVersion===2&&!Object.keys(c.oomHistory).length){
+  for(const r of c.formHistory){
+   if(!r||r.paid===undefined||r.ranking===undefined)continue;
+   const id=String(r.id||r.playerId||r.name||"unknown");
+   c.oomPlayers[id]={n:r.name||r.playerName||"Unbekannt",c:r.country||"Unbekannt"};
+   (c.oomHistory[id]||(c.oomHistory[id]=[])).push([r.date||new Date().toISOString(),Number(r.paid)||0,Number(r.ranking)||0]);
+  }
+ }
+ // Die Formanzeige benötigt nur die letzten fünf Turnierergebnisse je Spieler.
+ const lastByPlayer=new Map();
+ c.formHistory.forEach((r,i)=>{const id=String(r?.id||r?.name||"unknown");if(!lastByPlayer.has(id))lastByPlayer.set(id,[]);lastByPlayer.get(id).push(i);});
+ const keep=new Set();for(const indexes of lastByPlayer.values())indexes.slice(-5).forEach(i=>keep.add(i));
+ if(c.formHistory.length>keep.size)c.formHistory=c.formHistory.filter((r,i)=>keep.has(i));
+ // Kompakte Preisgeldhistorie: je Spieler nur Datum, Auszahlung und Ranglistenbetrag.
+ for(const [id,entries] of Object.entries(c.oomHistory)){
+  if(!Array.isArray(entries)){delete c.oomHistory[id];continue;}
+  c.oomHistory[id]=entries.map(x=>Array.isArray(x)?[String(x[0]),Number(x[1])||0,Number(x[2])||0]:[String(x.date||""),Number(x.paid)||0,Number(x.ranking)||0]).filter(x=>x[0]);
+ }
+ return c;
+}
+function updateCareerStats(c,entrant,points,tier){
+ if(!c.careerStats||typeof c.careerStats!=="object")c.careerStats={};
+ const id=String(entrant.id||entrant.name||"unknown");
+ const row=c.careerStats[id]||(c.careerStats[id]={id,name:entrant.name||"Unbekannt",country:entrant.country||"Unbekannt",points:0,titles:0,events:0});
+ row.name=entrant.name||row.name;row.country=entrant.country||row.country;row.points+=Number(points)||0;row.events++;if(Number(tier)===0)row.titles++;
+ c.careerStatsVersion=1;
+}
+function updatePdcCareerArchive(entrant,points,tier){
+ const archive=data.pdcArchive||(data.pdcArchive={careerResults:[],eventWinners:[],seasons:[],retirements:[]});
+ if(!Array.isArray(archive.careerResults))archive.careerResults=[];
+ const id=String(entrant.id||entrant.name||"unknown");
+ let row=archive.careerResults.find(x=>x.id===id);
+ if(!row){row={id,name:entrant.name||"Unbekannt",country:entrant.country||"Unbekannt",points:0,titles:0,events:0,aggregate:true};archive.careerResults.push(row);}
+ row.name=entrant.name||row.name;row.country=entrant.country||row.country;
+ row.points+=Number(points)||0;row.events++;if(Number(tier)===0)row.titles++;
+}
+function addCareerOomRecord(c,entrant,date,paid,ranking){
+ if(!c.oomPlayers)c.oomPlayers={};if(!c.oomHistory)c.oomHistory={};
+ const id=String(entrant.id||entrant.name||"unknown");
+ c.oomPlayers[id]={n:entrant.name||"Unbekannt",c:entrant.country||"Unbekannt"};
+ (c.oomHistory[id]||(c.oomHistory[id]=[])).push([date,Number(paid)||0,Number(ranking)||0]);
+ // Alles außerhalb des rollierenden 104-Wochen-Fensters endgültig entfernen.
+ const cutoff=new Date(date).getTime()-104*7*24*60*60*1000;
+ for(const key of Object.keys(c.oomHistory)){
+  c.oomHistory[key]=c.oomHistory[key].filter(entry=>{const t=new Date(entry[0]).getTime();return Number.isFinite(t)&&t>cutoff;});
+  if(!c.oomHistory[key].length)delete c.oomHistory[key];
+ }
+}
+
+function normalizeCareerSkillProgress(c){
+ if(!c||!c.playerData)return false;
+ const isPdc=String(c.playerId||"").startsWith("career_pdc_");
+ const d=c.careerDevelopment||(c.careerDevelopment={matches:0,wins:0,averageSum:0,averageCount:0,bestAverage:0,doubleAttempts:0,doubleHits:0,checkoutSkill:0,doubleSkill:0,averageGains:0,seasonAverageGains:0});
+ // Startwerte werden einmalig festgehalten. Bei älteren Spielständen entsprechen sie
+ // den tatsächlichen Karriere-Startwerten: PDC-Profi .25, eigener Spieler .12 / 0.
+ if(!Number.isFinite(Number(d.startFinish)))d.startFinish=isPdc ? .25 : .12;
+ if(!Number.isFinite(Number(d.startDoubleSkill)))d.startDoubleSkill=0;
+ const baseFinish=Math.max(0,Number(d.startFinish)||0);
+ const baseDouble=Math.max(0,Number(d.startDoubleSkill)||0);
+ const rawFinish=Math.max(baseFinish,Number(c.playerData.finish)||baseFinish);
+ const rawDouble=Math.max(baseDouble,Number(c.playerData.doubleSkill)||baseDouble);
+ let finishGain=rawFinish-baseFinish;
+ let doubleGain=rawDouble-baseDouble;
+ // Gesamtbudget für beide Fähigkeiten zusammen: maximal +0,05 gegenüber dem Start.
+ const total=finishGain+doubleGain;
+ if(total>.05){const factor=.05/total;finishGain*=factor;doubleGain*=factor;}
+ c.playerData.finish=Number((baseFinish+finishGain).toFixed(4));
+ c.playerData.doubleSkill=Number((baseDouble+doubleGain).toFixed(4));
+ d.totalSkillGain=Number((finishGain+doubleGain).toFixed(4));
+ d.seasonSkillGain=Math.max(0,Math.min(.015,Number(d.seasonSkillGain)||0));
+ d.startFinish=baseFinish;d.startDoubleSkill=baseDouble;
+ // Bereits erzeugte Teilnehmer derselben Karriere ebenfalls korrigieren.
+ const sync=p=>{if(p&&p.id===c.playerId){p.finish=c.playerData.finish;p.doubleSkill=c.playerData.doubleSkill;}};
+ (c.current?.participants||[]).forEach(sync);
+ (c.current?.rounds||[]).flat().forEach(m=>{sync(m.a);sync(m.b);sync(m.winner);});
+ (c.qschool?.active?.rounds||[]).flat().forEach(m=>{sync(m.a);sync(m.b);sync(m.winner);});
+ return true;
+}
+
 function loadData(){
 
  try{
@@ -1235,7 +1467,8 @@ function loadData(){
    merged.extras={seasonCount:0,...(merged.extras||{})};
    if(!Array.isArray(merged.extras.challengeHistory))merged.extras.challengeHistory=[];
    merged.pdcArchive={careerResults:[],eventWinners:[],seasons:[],retirements:[],...(merged.pdcArchive||{})};
-   for(const k of ["careerResults","eventWinners","seasons","retirements"])if(!Array.isArray(merged.pdcArchive[k]))merged.pdcArchive[k]=[];
+   merged.pdcArchive=compactPdcArchive(merged.pdcArchive);
+   if(merged.career){compactCareerData(merged.career);normalizeCareerSkillProgress(merged.career);}
 
    return merged;
 
@@ -1267,34 +1500,81 @@ let competitionMatchPage=0;
 
 function getGlobalOpponentAverage(){return Math.max(30,Math.min(105,Math.round((Number(data.opponentAvgRangeStart??localStorage.getItem(OPPONENT_RANGE_KEY))||70)/5)*5));}
 function getGlobalOpponentAverageRange(){const low=getGlobalOpponentAverage();return {low,high:low+5,label:`${low}–${low+5}`};}
-function sampleOpponentAverage(){const r=getGlobalOpponentAverageRange();return Math.round((r.low+Math.random()*5)*10)/10;}
+function getOpponentStrengthOffset(player){
+ if(!player)return 0;
+ const rating=Number(player.avg);if(!Number.isFinite(rating))return 0;
+ const kind=player._simulationKind||player.kind;
+ let reference=90,factor=.6;
+ if(kind==="bot"){reference=65;factor=.35;}
+ else if(kind==="profile"&&!player.isCareerUser){reference=70;factor=.4;}
+ else if(kind!=="pdc"){reference=80;factor=.35;}
+ return Math.max(-18,Math.min(18,(rating-reference)*factor));
+}
+function sampleOpponentAverage(player,manualRangeStart){
+ if(manualRangeStart!==undefined&&manualRangeStart!==null&&manualRangeStart!=="auto"&&manualRangeStart!==""){
+  const low=Math.max(30,Math.min(105,Math.round(Number(manualRangeStart)/5)*5));
+  return Math.round((low+Math.random()*5)*10)/10;
+ }
+ const range=getGlobalOpponentAverageRange();
+ const strengthOffset=getOpponentStrengthOffset(player);
+ const dayVariation=(Math.random()+Math.random()+Math.random()-1.5)*3.2;
+ const safeOffset=strengthOffset;
+ const raw=range.low+Math.random()*5+safeOffset+dayVariation;
+ const soft=raw>100?100+10*(1-Math.exp(-(raw-100)/10)):raw;
+ return Math.round(Math.max(25,Math.min(110,soft))*10)/10;
+}
 function setGlobalOpponentAverage(value){
  const target=Math.max(30,Math.min(105,Math.round(Number(value)/5)*5));data.opponentAvgRangeStart=target;data.opponentAvgTarget=target;
  try{localStorage.setItem(OPPONENT_RANGE_KEY,String(target));}catch(e){}
  const label=document.getElementById("globalOpponentAvgLabel");if(label)label.textContent=`${target}–${target+5}`;
  const select=document.getElementById("globalOpponentAvg");if(select&&Number(select.value)!==target)select.value=String(target);
- const careerSelect=document.getElementById("careerOpponentAvg");if(careerSelect){careerSelect.value=String(target);const l=document.getElementById("careerOpponentAvgLabel");if(l)l.textContent=`${target}–${target+5}`;}
  saveData();
 }
 function adjustedOpponentAverage(player,base){
- if(!player||player.isCareerUser||player.kind==="profile")return Number(base)||70;
- if(!Number.isFinite(Number(player._matchOpponentAvg)))player._matchOpponentAvg=sampleOpponentAverage();
+ if(!player)return Number(base)||70;
+ if(!Number.isFinite(Number(player._matchOpponentAvg)))player._matchOpponentAvg=sampleOpponentAverage(player,player.manualAvgRangeStart);
  return player._matchOpponentAvg;
 }
 
-function saveData(){
-
- try{
-
-  localStorage.setItem(KEY,JSON.stringify(data));
-  try{localStorage.setItem(AUTO_KEY,JSON.stringify(captureSession()));}catch(autoError){}
-
- }catch(e){
-
-  alert("Speichern nicht möglich. Möglicherweise ist der Speicher voll.");
-
+let storageWarningNode=null;
+function showStorageWarning(message){
+ if(!storageWarningNode){
+  storageWarningNode=document.createElement("div");storageWarningNode.id="storageWarningBanner";
+  storageWarningNode.style.cssText="position:fixed;z-index:12000;left:12px;right:12px;top:12px;max-width:900px;margin:auto;background:#fff0d6;color:#633d00;border:2px solid #d99a25;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px #0003;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:space-between";
+  const text=document.createElement("span");text.id="storageWarningText";storageWarningNode.appendChild(text);
+  const close=document.createElement("button");close.type="button";close.textContent="Schließen";close.style.cssText="border:0;border-radius:6px;padding:7px 10px;cursor:pointer;background:#633d00;color:white;font-weight:700";close.onclick=()=>{storageWarningNode?.remove();storageWarningNode=null;};storageWarningNode.appendChild(close);document.body.appendChild(storageWarningNode);
  }
-
+ const label=document.getElementById("storageWarningText");if(label)label.textContent="⚠️ Speicherwarnung: "+message;
+}
+function clearStorageWarning(){if(storageWarningNode){storageWarningNode.remove();storageWarningNode=null;}}
+function getLocalStorageUsage(){
+ try{let chars=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);chars+=(k||"").length+(localStorage.getItem(k)||"").length;}return chars*2;}catch(e){return null;}
+}
+function renderStorageUsage(){
+ const el=document.getElementById("storageUsageInfo");if(!el)return;
+ const bytes=getLocalStorageUsage();if(bytes===null){el.textContent="Speichernutzung konnte nicht ermittelt werden.";return;}
+ const amount=bytes>=1024*1024?(bytes/1024/1024).toFixed(2)+" MB":(bytes/1024).toFixed(0)+" KB";
+ el.textContent="Geschätzte Nutzung dieses Browser-Speichers: "+amount+(bytes>=3.5*1024*1024?" · Achtung: Du näherst dich möglicherweise dem Speicherlimit. Die tatsächliche Grenze hängt vom Browser ab.":" · Schätzung, kein festes Browserlimit.");
+ el.style.color=bytes>=3.5*1024*1024?"#a35b00":"";
+}
+function saveData(){
+ if(typeof careerBulkSaveDeferred!=="undefined"&&careerBulkSaveDeferred)return true;
+ try{
+  if(data.career)compactCareerData(data.career);
+  if(data.pdcArchive)compactPdcArchive(data.pdcArchive);
+  const serialized=JSON.stringify(data);
+  localStorage.setItem(KEY,serialized);
+  const autoSnapshot=JSON.stringify(captureSession(false));
+  try{localStorage.setItem(AUTO_KEY,autoSnapshot);}
+  catch(autoError){
+   // Einen möglicherweise großen/veralteten Autosave entfernen und den kompakten Stand einmal neu versuchen.
+   try{localStorage.removeItem(AUTO_KEY);localStorage.setItem(AUTO_KEY,autoSnapshot);}
+   catch(retryError){showStorageWarning("Die Hauptdaten wurden gespeichert, aber die automatische Spielsitzung konnte nicht gesichert werden. Bitte erstelle einen manuellen Export.");renderStorageUsage();return true;}
+  }
+  clearStorageWarning();renderStorageUsage();return true;
+ }catch(e){
+  showStorageWarning("Die Hauptdaten konnten nicht gespeichert werden. Der Browserspeicher könnte voll sein. Exportiere deine Daten, sobald es wieder möglich ist.");renderStorageUsage();return false;
+ }
 }
 
 
@@ -1594,9 +1874,9 @@ function opponentFromSelection(){
 
    id:uid(),name:b.name,kind:"bot",
 
-   avg:Number(document.getElementById("opponentAvg").value)||b.avg,
+   avg:b.avg,
 
-   spread:b.spread,finish:b.finish
+   spread:b.spread,finish:b.finish,manualAvgRangeStart:document.getElementById("opponentAvgOverride")?.value||"auto"
 
   };
 
@@ -1604,7 +1884,7 @@ function opponentFromSelection(){
 
  const p=pdcPlayers[Number(idx)];
 
- return {id:uid(),name:p[0],country:pdcCountry(p[0]),flag:pdcFlag(p[0]),kind:"pdc",avg:p[1],spread:22,finish:.25};
+ return {id:uid(),name:p[0],country:pdcCountry(p[0]),flag:pdcFlag(p[0]),kind:"pdc",avg:p[1],spread:22,finish:.25,manualAvgRangeStart:document.getElementById("opponentAvgOverride")?.value||"auto"};
 
 }
 
@@ -1648,7 +1928,7 @@ function makeMatchPlayer(p,score){
   teamThrowIndex:Number(p.teamThrowIndex)||0,
   avg:p.avg||0,spread:p.spread||20,finish:p.finish||.1,
   score,legs:0,sets:0,visits:0,points:0,high:0,
-  first9:0,first9Visits:0,attempts:0,checkouts:0,bestCheckout:0,doubleAttempts:0,doubleHits:0
+  first9:0,first9Visits:0,attempts:0,checkouts:0,bestCheckout:0,doubleAttempts:0,doubleHits:0,doubleCheckoutDarts:{1:0,2:0,3:0}
  };
 
 }
@@ -1864,13 +2144,13 @@ function renderGame(){
 
  document.getElementById("gameModeLabel").textContent=
 
-  game.score+" Punkte · "+(game.mode==="set"?"Set-Modus":"Leg-Modus")+
+  game.score+" Punkte · "+(game.mode==="set"?"Satz-Modus":"Leg-Modus")+
 
   " · "+outRuleName(getOutRule());
 
  document.getElementById("gameProgress").textContent=
 
-  "Leg "+game.leg+" · Set "+game.set;
+  "Leg "+game.leg+" · Satz "+game.set;
 
 
 
@@ -1882,7 +2162,7 @@ function renderGame(){
 
   document.getElementById("info"+i).textContent=
 
-   "Average: "+Number(p.avg||0).toFixed(1)+" · Legs: "+p.legs+" · Sets: "+p.sets;
+   "Average: "+Number(p.avg||0).toFixed(1)+" · Legs: "+p.legs+" · Sätze: "+p.sets;
 
   document.getElementById("box"+i).classList.toggle(
 
@@ -1904,11 +2184,15 @@ function renderGame(){
   "Rest: "+p.score+" Punkte.";
  const doubleWrap=document.getElementById("doubleDartsWrap");
  if(doubleWrap){
-  const showDoubleInput=!game.busy&&p.kind==="profile"&&getOutRule()==="double"&&p.score>=2&&p.score<=170;
+  const entered=document.getElementById("visitInput").value;
+  const enteredScore=entered===""?NaN:Number(entered);
+  const showDoubleInput=!game.busy&&p.kind==="profile"&&getOutRule()==="double"&&entered!==""&&Number.isInteger(enteredScore)&&canReachDoubleAttempt(p.score,enteredScore);
   doubleWrap.style.display=showDoubleInput?"block":"none";
-  if(!showDoubleInput)document.getElementById("doubleDartsInput").value="0";
+  if(!showDoubleInput){document.getElementById("doubleDartsInput").value="";document.getElementById("doubleHitDartInput").value="";}
+  updateDoubleHitControls();
  }
  document.getElementById("visitInput").disabled=game.busy;
+ validateVisitInput();
 
  ["dart1","dart2","dart3","lastDartType"].forEach(id=>{
 
@@ -1947,6 +2231,99 @@ function openDartsModal(){
  const modal=document.getElementById("dartsModal");if(!modal||!game||game.busy||game.finished)return;
  modal.hidden=false;setTimeout(()=>document.getElementById("dart1")?.focus(),0);
 }
+function isPossibleVisitScore(score){
+ if(!Number.isInteger(score)||score<0||score>180)return false;
+ return ![179,178,176,175,173,172,169,166,163].includes(score);
+}
+function isPossibleSingleDartValue(value){
+ if(!Number.isInteger(value)||value<0||value>60)return false;
+ if(value===0||value===25||value===50)return true;
+ for(let n=1;n<=20;n++){if(value===n||value===2*n||value===3*n)return true;}
+ return false;
+}
+function canReachDoubleAttempt(startScore,visitTotal){
+ if(!Number.isInteger(startScore)||!Number.isInteger(visitTotal)||visitTotal<0||visitTotal>180)return false;
+ const finishable=n=>(n===50||(n>=2&&n<=40&&n%2===0));
+ const dartScores=new Set([0,25,50]);
+ for(let n=1;n<=20;n++){dartScores.add(n);dartScores.add(2*n);dartScores.add(3*n);}
+ const values=[...dartScores];
+ const memo=new Map();
+ function search(remaining,dartNo,points,hadDoubleChance){
+  if(points>visitTotal)return false;
+  if(dartNo>3)return points===visitTotal&&hadDoubleChance;
+  const key=remaining+"|"+dartNo+"|"+points+"|"+(hadDoubleChance?1:0);
+  if(memo.has(key))return memo.get(key);
+  const canAimDouble=finishable(remaining);
+  for(const thrown of values){
+   const nextPoints=points+thrown;
+   if(nextPoints>visitTotal)continue;
+   const had=hadDoubleChance||canAimDouble;
+   const next=remaining-thrown;
+   // Ein Bust beendet die Aufnahme sofort. Ein Checkout wird separat als Treffer erfasst.
+   if(next<0||next===1||next===0){
+    if(nextPoints===visitTotal&&had){memo.set(key,true);return true;}
+    continue;
+   }
+   if(dartNo===3){
+    if(nextPoints===visitTotal&&had){memo.set(key,true);return true;}
+   }else if(search(next,dartNo+1,nextPoints,had)){memo.set(key,true);return true;}
+  }
+  memo.set(key,false);return false;
+ }
+ return search(startScore,1,0,false);
+}
+function maxPossibleDoubleAttempts(startScore,visitTotal,checkout=false){
+ if(!Number.isInteger(startScore)||!Number.isInteger(visitTotal)||visitTotal<0||visitTotal>180)return 0;
+ const finishable=n=>(n===50||(n>=2&&n<=40&&n%2===0));
+ const doubleScores=new Set([50]);for(let n=1;n<=20;n++)doubleScores.add(2*n);
+ const dartScores=new Set([0,25,50]);for(let n=1;n<=20;n++){dartScores.add(n);dartScores.add(2*n);dartScores.add(3*n);}
+ const values=[...dartScores],memo=new Map();
+ function walk(remaining,dartNo,points,count){
+  const key=remaining+"|"+dartNo+"|"+points+"|"+count;if(memo.has(key))return memo.get(key);
+  let best=-1;
+  const canAim=finishable(remaining);
+  for(const thrown of values){
+   const nextPoints=points+thrown;if(nextPoints>visitTotal)continue;
+   const next=remaining-thrown,attempts=count+(canAim?1:0);
+   if(checkout){
+    if(next===0&&doubleScores.has(thrown)&&nextPoints===visitTotal)best=Math.max(best,attempts);
+    else if(next>1&&dartNo<3)best=Math.max(best,walk(next,dartNo+1,nextPoints,attempts));
+   }else{
+    if(dartNo===3){if(nextPoints===visitTotal&&next!==0)best=Math.max(best,attempts);}
+    else if(next<0||next===1||next===0){if(nextPoints===visitTotal)best=Math.max(best,attempts);}
+    else best=Math.max(best,walk(next,dartNo+1,nextPoints,attempts));
+   }
+  }
+  memo.set(key,best);return best;
+ }
+ return Math.max(0,walk(startScore,1,0,0));
+}
+function updateDoubleHitControls(){
+ const select=document.getElementById("doubleDartsInput");
+ const count=Number(select?.value||0);
+ const wrap=document.getElementById("doubleHitDartWrap");
+ const visit=Number(document.getElementById("visitInput")?.value||0);
+ const checkout=!!game&&currentPlayer().score-visit===0;
+ const max=game?maxPossibleDoubleAttempts(currentPlayer().score,visit,checkout):3;
+ if(select){for(const option of select.options){const n=Number(option.value);option.disabled=option.value!==""&&n>max;}if(Number(select.value)>max)select.value="";}
+ if(wrap)wrap.style.display=checkout?"block":"none";
+ const hit=document.getElementById("doubleHitDartInput");
+ if(hit){for(const option of hit.options){const n=Number(option.value);option.disabled=option.value!==""&&(n>count||n>max);}if(Number(hit.value)>Math.min(count,max))hit.value="";}
+}
+
+function validateVisitInput(){
+ const input=document.getElementById("visitInput"),hint=document.getElementById("visitValidation"),button=document.getElementById("submitVisitButton");
+ if(!input||!hint||!button)return false;
+ const raw=input.value,score=Number(raw);
+ const valid=raw!==""&&isPossibleVisitScore(score);
+ button.disabled=!valid||!game||game.finished||game.busy;
+ hint.classList.toggle("invalid",raw!==""&&!valid);hint.classList.toggle("valid",valid);
+ hint.textContent=raw===""?"Gib deine drei-Dart-Aufnahme ein.":valid?"Mögliche Aufnahme – bereit zum Bestätigen.":"Diese Aufnahme ist mit drei Darts nicht möglich. Bitte korrigieren.";
+ const p=game?currentPlayer():null,wrap=document.getElementById("doubleDartsWrap");
+ if(wrap&&p){const show=!game.busy&&p.kind==="profile"&&getOutRule()==="double"&&raw!==""&&valid&&canReachDoubleAttempt(p.score,score);wrap.style.display=show?"block":"none";if(!show){document.getElementById("doubleDartsInput").value="";document.getElementById("doubleHitDartInput").value="";}updateDoubleHitControls();}
+ return valid;
+}
+
 function closeDartsModal(){const modal=document.getElementById("dartsModal");if(modal)modal.hidden=true;}
 
 function clearDarts(){
@@ -1991,9 +2368,9 @@ function submitVisit(){
 
  const score=Number(value);
 
- if(value===""||!Number.isInteger(score)||score<0||score>180)
+ if(value===""||!Number.isInteger(score)||!isPossibleVisitScore(score))
 
-  return alert("Bitte eine Aufnahme zwischen 0 und 180 eingeben.");
+  return alert("Diese Aufnahme ist mit drei Darts nicht möglich. Bitte korrigieren.");
 
  applyVisit(score);
 
@@ -2029,7 +2406,7 @@ function applyVisit(score,botFinishType=null){
 
  const lastType=botFinishType||document.getElementById("lastDartType").value;
 
- const checkout=rest===0&&isValidCheckout(rule,lastType);
+ const checkout=rest===0&&isValidCheckout(rule,lastType)&&(rule==="straight"||checkoutRoutes(before).length>0);
 
  const bust=
 
@@ -2039,15 +2416,20 @@ function applyVisit(score,botFinishType=null){
 
   (rest===0&&!checkout);
 
- let doubleDarts=0;
- if(p.kind==="profile"&&rule==="double"&&before>=2&&before<=170){
-  doubleDarts=Number(document.getElementById("doubleDartsInput")?.value||0);
-  if(!Number.isInteger(doubleDarts)||doubleDarts<0||doubleDarts>3)return alert("Bitte die Anzahl der Darts auf Doppel zwischen 0 und 3 eintragen.");
+ let doubleDarts=0,doubleHitDart=0;
+ const doubleOpportunity=p.kind==="profile"&&rule==="double"&&(checkout||canReachDoubleAttempt(before,score));
+ if(doubleOpportunity){
+  const doubleDartsRaw=document.getElementById("doubleDartsInput")?.value??"";
+  if(doubleDartsRaw==="")return alert("Bitte angeben, wie viele Darts du auf Doppel geworfen hast. 0 ist ebenfalls eine gültige Angabe.");
+  doubleDarts=Number(doubleDartsRaw);
+  const maxDoubleDarts=maxPossibleDoubleAttempts(before,score,checkout);
+  if(!Number.isInteger(doubleDarts)||doubleDarts<0||doubleDarts>maxDoubleDarts)return alert("Bei diesem Finish sind höchstens "+maxDoubleDarts+" Darts auf Doppel möglich.");
   if(checkout&&doubleDarts<1)return alert("Bei einem Checkout musst du mindestens einen Dart auf Doppel angeben.");
+  if(checkout){const hitRaw=document.getElementById("doubleHitDartInput")?.value??"";if(hitRaw==="")return alert("Bitte auswählen, mit welchem Dart du das Doppel getroffen hast.");doubleHitDart=Number(hitRaw);if(!Number.isInteger(doubleHitDart)||doubleHitDart<1||doubleHitDart>doubleDarts)return alert("Der Treffer-Dart muss innerhalb deiner angegebenen Doppelversuche liegen.");}
  }
 
  saveSnapshot();
- if(doubleDarts>0){p.doubleAttempts=(p.doubleAttempts||0)+doubleDarts;if(checkout)p.doubleHits=(p.doubleHits||0)+1;}
+ if(doubleDarts>0){p.doubleAttempts=(p.doubleAttempts||0)+doubleDarts;if(checkout){p.doubleHits=(p.doubleHits||0)+1;p.doubleCheckoutDarts=p.doubleCheckoutDarts||{1:0,2:0,3:0};p.doubleCheckoutDarts[doubleHitDart]=(p.doubleCheckoutDarts[doubleHitDart]||0)+1;}}
 
 
 
@@ -2155,8 +2537,8 @@ function botTurn(){
  ));
 
  if(Math.random()<.07)score=Math.min(180,score+Math.round(20+Math.random()*35));
-
-
+ // Auch die KI darf keine mit drei Darts unmöglichen Aufnahmen erzielen.
+ while(!isPossibleVisitScore(score)&&score>0)score--;
 
  const current=p.score;
 
@@ -2308,7 +2690,7 @@ function finishMatch(winnerIndex,aborted=false){
   <p>${esc(game.players[0].name)} gegen ${esc(game.players[1].name)}</p>
   ${game.players.map(p=>`<h3>${esc(p.name)}</h3><div class="stat-grid">
    <div class="stat">3-Dart-Average<strong>${p.visits?(p.points/p.visits*3).toFixed(2):"0.00"}</strong></div>
-   ${p.kind==="profile"&&p.doubleAttempts>0?`<div class="stat">Doppelquote<strong>${(p.doubleHits/p.doubleAttempts*100).toFixed(1)}%</strong><small>${p.doubleHits} Treffer bei ${p.doubleAttempts} Darts auf Doppel</small></div>`:""}
+   ${p.kind==="profile"&&p.doubleAttempts>0?`<div class="stat">Doppelquote<strong>${(p.doubleHits/p.doubleAttempts*100).toFixed(1)}%</strong><small>${p.doubleHits} Treffer bei ${p.doubleAttempts} Darts auf Doppel<br>Treffer mit Dart 1/2/3: ${[1,2,3].map(n=>(p.doubleCheckoutDarts||{})[n]||0).join(" / ")}</small></div>`:""}
   </div>`).join("")}
  `;
 
@@ -2626,8 +3008,8 @@ function updateCustomTournamentMode(){
  const mode=document.getElementById("tournamentMode")?.value||"leg";
  const bestLabel=document.getElementById("tournamentBestOfLabel");
  const setsLabel=document.getElementById("tournamentSetsLabel");
- if(bestLabel)bestLabel.textContent=mode==="set"?"Sets (Best of)":"Legs (Best of)";
- if(setsLabel)setsLabel.textContent=mode==="set"?"Legs pro Set (Best of)":"Legs pro Match (Best of)";
+ if(bestLabel)bestLabel.textContent=mode==="set"?"Sätze (Best of)":"Legs (Best of)";
+ if(setsLabel)setsLabel.textContent=mode==="set"?"Legs pro Satz (Best of)":"Legs pro Match (Best of)";
 }
 
 
@@ -2708,7 +3090,7 @@ function updatePdcTournamentPreset(){
  const wc=document.getElementById("worldCupChoiceWrap");if(wc)wc.style.display=type==="worldcup"?"block":"none";
  const info=document.getElementById("pdcPresetInfo");if(!info)return;
  const major=document.getElementById("pdcMajorChoice")?.value||"UK Open";
- const text={pc:"Players Championship · 501 Punkte · Leg-Modus · Matchlängen steigen in den späteren Runden.",et:"European Tour · 32 Teilnehmer · 501 Punkte · Leg-Modus · Matchlängen steigen in den späteren Runden.",worldcup:"World Cup of Darts · Team-Doppel mit abwechselnden Spielern."};
+ const text={pc:"Players Championship · 501 Punkte · Leg-Modus · Matchlängen steigen in den späteren Runden.",et:"European Tour · 32 Teilnehmer im Schnellturnier · 501 Punkte · Leg-Modus · Matchlängen steigen in den späteren Runden.",worldcup:"World Cup of Darts · Team-Doppel mit abwechselnden Spielern."};
  const majors={"World Darts Championship":"Satzmodus · 501 Punkte · Legs pro Satz und Satzdistanz je nach Runde.","World Masters":"Leg-Modus · 501 Punkte · Distanzen je nach Runde.","UK Open":"Leg-Modus · 501 Punkte · Runden 1–3: Best of 11; Runde 4 bis Viertelfinale: Best of 19; Halbfinale und Finale: Best of 21.","World Matchplay":"Leg-Modus · 501 Punkte · Best-of-Distanzen steigen je nach Runde.","World Grand Prix":"Satzmodus · Double-In/Double-Out · Satz- und Leg-Distanzen je nach Runde.","European Championship":"Leg-Modus · 501 Punkte · Distanzen je nach Runde.","Grand Slam of Darts":"Leg-Modus · 501 Punkte · Gruppenphase und K.-o.-Runden.","Players Championship Finals":"Leg-Modus · 501 Punkte · Distanzen je nach Runde."};
  info.textContent=type==="major"?(majors[major]||"501 Punkte · Automatische Turnierregeln."):(text[type]||"");
 }
@@ -2821,6 +3203,8 @@ function advancePremierLeague(c,f){
   if(winner)pl.points[winner.id]+=4;
   pl.nightHistory.push({night,winner:winner?.id||null});
   pl.nightIndex++;
+  // Nach Abschluss eines Abends direkt auf den nächsten Abend wechseln.
+  competitionRoundView=null;competitionMatchPage=0;
   if(pl.nightIndex>=17){pl.finished=true;pl.stage="complete";const seasonWinner=premierStandings(c)[0];if(seasonWinner&&!c.trophyShown){c.trophyShown=true;showTrophyModal(seasonWinner.name,c.name+" – Gesamtsieger");}}
   else if(pl.nightIndex===15){
    // After 15 regular nights, positions 9 and 10 are eliminated.
@@ -2945,7 +3329,7 @@ function createLeague(){
 
  const settings=readCompetitionSettings("league");
 
- if(!name)return alert("Bitte einen Lig-Namen eingeben.");
+ if(!name)return alert("Bitte einen Liga-Namen eingeben.");
 
  if(players.length<2)return alert("Eine Liga benötigt mindestens zwei Teilnehmer.");
 
@@ -3171,6 +3555,7 @@ function leagueTable(c){
 
 
 function setCompetitionRound(key){competitionRoundView=key;competitionMatchPage=0;if(currentCompetition)openCompetition(currentCompetition.type,currentCompetition.id);}
+function setPremierNightView(night){competitionRoundView=`N${Number(night)}R1`;competitionMatchPage=0;if(currentCompetition)openCompetition(currentCompetition.type,currentCompetition.id);}
 function setCompetitionMatchPage(page){competitionMatchPage=Math.max(0,page);if(currentCompetition)openCompetition(currentCompetition.type,currentCompetition.id);}
 
 function closeCompetitionModal(){
@@ -3203,7 +3588,7 @@ function openCompetition(type,id){
 
  let html=`<div class="modal-head"><h3>${esc(c.name)}</h3><button class="btn red" onclick="closeCompetitionModal()">Schließen ✕</button></div>
 
-  <p class="muted">${c.players.length} Teilnehmer · ${c.settings.score} Punkte · ${c.settings.mode==="set"?"Set-Modus":"Leg-Modus"} · ${outRuleName(outRule)} · ${played}/${c.schedule.length} Spiele beendet</p>`;
+  <p class="muted">${c.players.length} Teilnehmer · ${c.settings.score} Punkte · ${c.settings.mode==="set"?"Satz-Modus":"Leg-Modus"} · ${outRuleName(outRule)} · ${played}/${c.schedule.length} Spiele beendet</p>`;
 
  if(type==="league")html+=c.format==="premier"?premierTable(c):leagueTable(c);
  if(c.champion){html+=`<div class="good"><strong>🏆 Sieger: ${esc(c.champion.name)}</strong></div>`;const upsets=c.schedule.filter(f=>f.status==="done"&&f.result?.winnerId).map(f=>{const w=f.result.winnerId===f.a.id?f.a:f.b,l=f.result.winnerId===f.a.id?f.b:f.a;return {w,l};}).filter(x=>x.w&&x.l&&Number(x.w.avg||0)+10<Number(x.l.avg||0)).slice(0,3);html+=`<div class="notice"><strong>📰 Turnier-News:</strong> ${esc(c.champion.name)} gewinnt ${esc(c.name)}. ${upsets.length?`Überraschungen: ${upsets.map(f=>esc(f.w.name)+" schlägt "+esc(f.l.name)).join("; ")}.`:"Keine besonders großen Außenseitersiege registriert."}</div>`;}
@@ -3227,9 +3612,18 @@ function openCompetition(type,id){
    <span class="muted">KI-Durchschnittswerte stehen direkt bei den Begegnungen.</span>
   </div>`;
 
- const roundGroups=[...new Map(c.schedule.map(f=>{const key=f.premierNight?`N${f.premierNight}R${f.round%10}`:`R${f.round}`;const label=f.premierNight?`Spielabend ${f.premierNight} · ${f.round%10===1?"Viertelfinale":f.round%10===2?"Halbfinale":"Finale"}`:`Runde ${f.round}`;return [key,{key,label,fixtures:c.schedule.filter(x=>(x.premierNight?`N${x.premierNight}R${x.round%10}`:`R${x.round}`)===key)}];}))].map(x=>x[1]);
+ let roundGroups=[...new Map(c.schedule.map(f=>{const key=f.premierNight?`N${f.premierNight}R${f.round%10}`:`R${f.round}`;const label=f.premierNight?`Spielabend ${f.premierNight} · ${f.round%10===1?"Viertelfinale":f.round%10===2?"Halbfinale":"Finale"}`:`Runde ${f.round}`;return [key,{key,label,night:f.premierNight||null,fixtures:c.schedule.filter(x=>(x.premierNight?`N${x.premierNight}R${x.round%10}`:`R${x.round}`)===key)}];}))].map(x=>x[1]);
  if(roundGroups.length){
-  if(!roundGroups.some(g=>g.key===competitionRoundView)){const pending=roundGroups.find(g=>g.fixtures.some(f=>f.status==="pending"));competitionRoundView=(pending||roundGroups[roundGroups.length-1]).key;}
+  if(c.format==="premier"&&type==="league"){
+   const availableNights=[...new Set(roundGroups.map(g=>g.night).filter(Boolean))].sort((a,b)=>a-b);
+   const pendingGroup=roundGroups.find(g=>g.fixtures.some(f=>f.status==="pending"));
+   if(!roundGroups.some(g=>g.key===competitionRoundView))competitionRoundView=(pendingGroup||roundGroups[roundGroups.length-1]).key;
+   let selectedNight=Number((competitionRoundView||"").match(/^N(\d+)R/)?.[1]||pendingGroup?.night||availableNights[availableNights.length-1]);
+   if(!availableNights.includes(selectedNight))selectedNight=pendingGroup?.night||availableNights[availableNights.length-1];
+   const history=c.premierLeague?.nightHistory||[];
+   html+=`<div style="margin:10px 0 12px"><label for="premierNightSelect"><strong>Spielabend aufrufen</strong></label><select id="premierNightSelect" class="input" style="width:100%;max-width:360px;margin-top:6px" onchange="setPremierNightView(this.value)">${availableNights.map(n=>`<option value="${n}" ${n===selectedNight?"selected":""}>Spielabend ${n}${history.some(h=>h.night===n)?" · Abgeschlossen":n===c.premierLeague.nightIndex+1?" · Aktuell":""}</option>`).join("")}</select><p class="muted" style="margin:5px 0 0">Abgeschlossene Abende bleiben hier jederzeit abrufbar.</p></div>`;
+   roundGroups=roundGroups.filter(g=>g.night===selectedNight);
+  }else if(!roundGroups.some(g=>g.key===competitionRoundView)){const pending=roundGroups.find(g=>g.fixtures.some(f=>f.status==="pending"));competitionRoundView=(pending||roundGroups[roundGroups.length-1]).key;}
   html+=`<div class="actions" style="flex-wrap:wrap;margin:10px 0 16px">${roundGroups.map(g=>`<button class="btn small ${g.key===competitionRoundView?"red":"light"}" onclick="setCompetitionRound('${g.key}')">${g.label} <span class="badge">${g.fixtures.filter(f=>f.status==="done").length}/${g.fixtures.length}</span></button>`).join("")}</div>`;
  }
  const visibleFixtures=c.schedule.filter(f=>(f.premierNight?`N${f.premierNight}R${f.round%10}`:`R${f.round}`)===competitionRoundView);
@@ -3273,15 +3667,15 @@ function openCompetition(type,id){
 function simulateFixture(type,cid,fid){
  const key=type==="league"?"leagues":"tournaments",c=data[key].find(x=>x.id===cid),f=c?.schedule.find(x=>x.id===fid);
  if(!c||!f||f.status!=="pending"||!f.b)return;
- const oldA=f.a.kind,oldB=f.b.kind;f.a.kind="pdc";f.b.kind="pdc";
+ const oldA=f.a.kind,oldB=f.b.kind;f.a._simulationKind=oldA;f.b._simulationKind=oldB;f.a.kind="pdc";f.b.kind="pdc";
  playFixture(type,cid,fid);
- f.a.kind=oldA;f.b.kind=oldB;saveData();openCompetition(type,cid);
+ f.a.kind=oldA;f.b.kind=oldB;delete f.a._simulationKind;delete f.b._simulationKind;saveData();openCompetition(type,cid);
 }
 function simulateAllAI(type,cid){
  const key=type==="league"?"leagues":"tournaments",c=data[key].find(x=>x.id===cid);if(!c)return;
  let guard=0,progress=true;
  while(progress&&guard++<500){progress=false;const pending=c.schedule.filter(f=>f.status==="pending"&&f.b&&f.a.kind!=="profile"&&f.b.kind!=="profile");
-  for(const f of pending){const a=f.a.kind,b=f.b.kind;f.a.kind="pdc";f.b.kind="pdc";playFixture(type,cid,f.id);f.a.kind=a;f.b.kind=b;progress=true;}
+  for(const f of pending){const a=f.a.kind,b=f.b.kind;f.a._simulationKind=a;f.b._simulationKind=b;f.a.kind="pdc";f.b.kind="pdc";playFixture(type,cid,f.id);f.a.kind=a;f.b.kind=b;delete f.a._simulationKind;delete f.b._simulationKind;progress=true;}
  }
  saveData();openCompetition(type,cid);
 }
@@ -4182,10 +4576,9 @@ function renderStats(){
 
 
 /* Mehrere Spielstände und automatische Sitzungssicherung */
-function captureSession(){
- return {
-  version:30, savedAt:new Date().toISOString(),
-  data:JSON.parse(JSON.stringify(data)),
+function captureSession(includeData=true){
+ const snapshot={
+  version:31, savedAt:new Date().toISOString(),
   game:game?JSON.parse(JSON.stringify(game)):null,
   training:training?JSON.parse(JSON.stringify(training)):null,
   drafts:JSON.parse(JSON.stringify(drafts||{league:[],tournament:[]})),
@@ -4193,6 +4586,8 @@ function captureSession(){
   competitionRoundView,competitionMatchPage,
   page:document.querySelector(".page.active")?.id||"home"
  };
+ if(includeData)snapshot.data=JSON.parse(JSON.stringify(data));
+ return snapshot;
 }
 function getSaveSlots(){
  try{const x=JSON.parse(localStorage.getItem(SLOTS_KEY)||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}
@@ -4213,16 +4608,16 @@ function createSaveSlot(){
  if(!name||!name.trim())return;
  const slots=getSaveSlots(),snapshot=captureSession();
  slots.unshift({id:uid(),name:name.trim(),savedAt:snapshot.savedAt,description:sessionDescription(snapshot),snapshot});
- try{putSaveSlots(slots);renderSaveSlots();alert("Spielstand „"+name.trim()+"“ wurde gespeichert.");}
- catch(e){alert("Speichern nicht möglich. Möglicherweise ist der Browserspeicher voll.");}
+ try{putSaveSlots(slots);renderSaveSlots();renderStorageUsage();alert("Spielstand „"+name.trim()+"“ wurde gespeichert.");}
+ catch(e){showStorageWarning("Der Spielstand konnte nicht gespeichert werden. Exportiere deine Daten und prüfe den freien Browser-Speicher.");alert("Spielstand konnte nicht gespeichert werden. Möglicherweise ist der Browserspeicher voll.");renderStorageUsage();}
 }
 function quickSaveSlot(){
  const slots=getSaveSlots(),snapshot=captureSession();
  let slot=slots.find(x=>x.id==="quick-save");
  if(!slot){slot={id:"quick-save",name:"Schnellspeicherung"};slots.unshift(slot);}
  slot.savedAt=snapshot.savedAt;slot.description=sessionDescription(snapshot);slot.snapshot=snapshot;
- try{putSaveSlots(slots);renderSaveSlots();alert("Schnellspielstand gespeichert.");}
- catch(e){alert("Speichern nicht möglich. Möglicherweise ist der Browserspeicher voll.");}
+ try{putSaveSlots(slots);renderSaveSlots();renderStorageUsage();alert("Schnellspielstand gespeichert.");}
+ catch(e){showStorageWarning("Der Schnellspielstand konnte nicht gespeichert werden. Exportiere deine Daten und prüfe den freien Browser-Speicher.");alert("Schnellspielstand konnte nicht gespeichert werden. Möglicherweise ist der Browserspeicher voll.");renderStorageUsage();}
 }
 function loadSaveSlot(id){
  const slot=getSaveSlots().find(x=>x.id===id);if(!slot?.snapshot)return;
@@ -4230,9 +4625,10 @@ function loadSaveSlot(id){
  restoreSession(slot.snapshot);
 }
 function restoreSession(s){
- if(!s||!s.data||!Array.isArray(s.data.players))return alert("Dieser Spielstand ist beschädigt oder ungültig.");
+ const sessionData=s?.data||data;
+ if(!s||!sessionData||!Array.isArray(sessionData.players))return alert("Dieser Spielstand ist beschädigt oder ungültig.");
  clearTimeout(botTimer);
- data={...emptyData(),...JSON.parse(JSON.stringify(s.data))};
+ data={...emptyData(),...JSON.parse(JSON.stringify(sessionData))};
  game=s.game?JSON.parse(JSON.stringify(s.game)):null;
  training=s.training?JSON.parse(JSON.stringify(s.training)):null;
  drafts=JSON.parse(JSON.stringify(s.drafts||{league:[],tournament:[]}));
@@ -4250,12 +4646,13 @@ function restoreSession(s){
 }
 function deleteSaveSlot(id){
  if(!confirm("Diesen gespeicherten Spielstand wirklich löschen?"))return;
- putSaveSlots(getSaveSlots().filter(x=>x.id!==id));renderSaveSlots();
+ try{putSaveSlots(getSaveSlots().filter(x=>x.id!==id));renderSaveSlots();renderStorageUsage();}
+ catch(e){showStorageWarning("Der Spielstand konnte nicht aus der Liste entfernt werden. Bitte lade die Seite neu und versuche es erneut.");}
 }
 function renameSaveSlot(id){
  const slots=getSaveSlots(),slot=slots.find(x=>x.id===id);if(!slot)return;
  const name=prompt("Neuer Name:",slot.name);if(!name||!name.trim())return;
- slot.name=name.trim();putSaveSlots(slots);renderSaveSlots();
+ slot.name=name.trim();try{putSaveSlots(slots);renderSaveSlots();renderStorageUsage();}catch(e){showStorageWarning("Die Umbenennung konnte nicht gespeichert werden. Möglicherweise ist der Browserspeicher voll.");}
 }
 function renderSaveSlots(){
  const el=document.getElementById("saveSlotList");if(!el)return;
@@ -4392,30 +4789,30 @@ const CAREER_EVENT_LIST=[
  {name:"World Masters",date:"27.–31. Januar 2027",venue:"Milton Keynes",series:"major",field:32,format:"legs",dist:[11,11,13,15,17]},
  {name:"Players Championship 1",date:"8. Februar 2027",venue:"Milton Keynes",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 2",date:"9. Februar 2027",venue:"Milton Keynes",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 1 – Kiel",date:"12.–14. Februar 2027",venue:"Kiel",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 1 – Kiel",date:"12.–14. Februar 2027",venue:"Kiel",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 3",date:"16. Februar 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 4",date:"17. Februar 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 2 – Krakau",date:"19.–21. Februar 2027",venue:"Krakau",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 2 – Krakau",date:"19.–21. Februar 2027",venue:"Krakau",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 5",date:"23. Februar 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 6",date:"24. Februar 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 3 – Riesa",date:"26.–28. Februar 2027",venue:"Riesa",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 3 – Riesa",date:"26.–28. Februar 2027",venue:"Riesa",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"UK Open",date:"5.–7. März 2027",venue:"Minehead",series:"major",field:128,format:"legs",dist:[11,11,11,11,15,19,21]},
  {name:"Players Championship 7",date:"15. März 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 8",date:"16. März 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 4 – Liévin",date:"19.–21. März 2027",venue:"Liévin",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
- {name:"European Tour 5 – München",date:"27.–29. März 2027",venue:"München",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
- {name:"European Tour 6 – Sindelfingen",date:"2.–4. April 2027",venue:"Sindelfingen",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 4 – Liévin",date:"19.–21. März 2027",venue:"Liévin",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
+ {name:"European Tour 5 – München",date:"27.–29. März 2027",venue:"München",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
+ {name:"European Tour 6 – Sindelfingen",date:"2.–4. April 2027",venue:"Sindelfingen",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 9",date:"12. April 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 10",date:"13. April 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 7 – Göttingen",date:"16.–18. April 2027",venue:"Göttingen",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 7 – Göttingen",date:"16.–18. April 2027",venue:"Göttingen",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 11",date:"20. April 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 12",date:"21. April 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 13",date:"3. Mai 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 14",date:"4. Mai 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 8 – Graz",date:"7.–9. Mai 2027",venue:"Graz",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 8 – Graz",date:"7.–9. Mai 2027",venue:"Graz",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 15",date:"17. Mai 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 16",date:"18. Mai 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 9 – Prag",date:"21.–23. Mai 2027",venue:"Prag",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 9 – Prag",date:"21.–23. Mai 2027",venue:"Prag",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 17",date:"31. Mai 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 18",date:"1. Juni 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 19",date:"15. Juni 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
@@ -4423,25 +4820,25 @@ const CAREER_EVENT_LIST=[
  {name:"European Open",date:"18.–20. Juni 2027",venue:"Salzburg",series:"major",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 21",date:"5. Juli 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 22",date:"6. Juli 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 10 – Leverkusen",date:"9.–11. Juli 2027",venue:"Leverkusen",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 10 – Leverkusen",date:"9.–11. Juli 2027",venue:"Leverkusen",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"World Matchplay",date:"17.–25. Juli 2027",venue:"Blackpool",series:"major",field:32,format:"legs",dist:[19,19,21,31,33]},
  {name:"Players Championship 23",date:"27. Juli 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 24",date:"28. Juli 2027",venue:"Hildesheim",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 25",date:"24. August 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 26",date:"25. August 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 11 – Bratislava",date:"27.–29. August 2027",venue:"Bratislava",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
- {name:"European Tour 12 – Gent",date:"3.–5. September 2027",venue:"Gent",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 11 – Bratislava",date:"27.–29. August 2027",venue:"Bratislava",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
+ {name:"European Tour 12 – Gent",date:"3.–5. September 2027",venue:"Gent",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 27",date:"7. September 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 28",date:"8. September 2027",venue:"Leicester",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 13 – Basel",date:"10.–12. September 2027",venue:"Basel",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 13 – Basel",date:"10.–12. September 2027",venue:"Basel",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"World Series of Darts Finals",date:"16.–19. September 2027",venue:"Amsterdam",series:"major",field:32,format:"legs",dist:[11,13,15,15,15]},
  {name:"Players Championship 29",date:"21. September 2027",venue:"Den Bosch",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 30",date:"22. September 2027",venue:"Den Bosch",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"World Grand Prix",date:"27. September–3. Oktober 2027",venue:"Leicester",series:"major",field:32,format:"sets",dist:[3,5,5,7,9],legsPerSet:3},
  {name:"Players Championship 31",date:"5. Oktober 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 32",date:"6. Oktober 2027",venue:"Wigan",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
- {name:"European Tour 14 – Budapest",date:"8.–10. Oktober 2027",venue:"Budapest",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
- {name:"European Tour 15 – Maastricht",date:"15.–17. Oktober 2027",venue:"Maastricht",series:"et",field:32,format:"legs",dist:[11,11,11,13,15]},
+ {name:"European Tour 14 – Budapest",date:"8.–10. Oktober 2027",venue:"Budapest",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
+ {name:"European Tour 15 – Maastricht",date:"15.–17. Oktober 2027",venue:"Maastricht",series:"et",field:48,format:"legs",dist:[11,11,11,11,13,15]},
  {name:"Players Championship 33",date:"19. Oktober 2027",venue:"Maastricht",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"Players Championship 34",date:"20. Oktober 2027",venue:"Maastricht",series:"pro",field:128,format:"legs",dist:[11,11,11,11,13,13,15]},
  {name:"European Championship",date:"26.–31. Oktober 2027",venue:"Dortmund",series:"major",field:32,format:"legs",dist:[11,13,15,17,21]},
@@ -4449,26 +4846,58 @@ const CAREER_EVENT_LIST=[
  {name:"Players Championship Finals",date:"26.–28. November 2027",venue:"Minehead",series:"major",field:64,format:"legs",dist:[11,11,13,15,21,21]},
  {name:"World Darts Championship 2027/28",date:"Dezember 2027 – Januar 2028 · Termin TBA",venue:"Alexandra Palace, London",series:"major",field:128,format:"sets",dist:[5,5,7,7,9,11,13],legsPerSet:5}
 ];
-function careerReputation(c){const pts=Object.values(c.rankings||{}).reduce((a,b)=>a+Number(b||0),0),titles=(c.history||[]).filter(x=>x.place===0).length;return Math.min(100,Math.round(10+Math.log10(pts+1)*12+titles*5));}
-function careerReputationLabel(c){const r=careerReputation(c);return r>=85?"Weltklasse":r>=65?"Topspieler":r>=45?"Etablierter Profi":r>=25?"Aufsteiger":"Neuprofi";}
+function careerStartingReputation(name,isPdc){
+ if(!isPdc)return 10;
+ const rank=Number(PDC_WORLD_RANK_ORDER?.[name]||999);
+ return rank<=10?84:rank<=20?77:rank<=32?70:rank<=64?62:rank<=96?54:46;
+}
+function careerReputation(c){const pts=Object.values(c.rankings||{}).reduce((a,b)=>a+Number(b||0),0),titles=(c.history||[]).filter(x=>x.place===0).length,base=Number(c.reputationBase??10);return Math.min(100,Math.round(base+Math.log10(pts+1)*5+titles*3));}
+function careerReputationLabel(c){const r=careerReputation(c);return r>=82?"Weltklasse":r>=65?"Topspieler":r>=45?"Etablierter Profi":r>=25?"Aufsteiger":"Neuprofi";}
+let careerBulkSimulating=false;
+let careerBulkSaveDeferred=false;
+let careerSeasonSimulationRunning=false;
 function careerPoints(series,place){
  const table=series==="pro"?[12000,8000,5000,3000,2000,1000,500]:series==="et"?[25000,12000,8000,5000,3000,2000]:[100000,50000,25000,15000,10000,5000,2500];
  return table[Math.min(place,table.length-1)]||500;
 }
-function careerOpponentAvg(value,baseline=70){return sampleOpponentAverage();}
+function careerOpponentAvg(value,baseline=70){return Number(value)||Number(baseline)||70;}
 function careerPdcOpponentBaseline(){return pdcPlayers.length?pdcPlayers.reduce((sum,p)=>sum+(Number(p[1])||70),0)/pdcPlayers.length:85;}
 function careerField(event,player){
+ // European Tour: 48er-Feld. Die Top 16 sind gesetzt und steigen erst in Runde 2 ein.
+ if(event.series==="et"){
+  const ranked=pdcPlayers.map((p,i)=>({id:"career_pdc_"+i,name:p[0],country:pdcCountry(p[0]),flag:pdcFlag(p[0]),kind:"pdc",avg:careerOpponentAvg(Math.max(45,Math.min(110,p[1]+careerPlayerFormModifier("career_pdc_"+i))),careerPdcOpponentBaseline()),spread:22,finish:.25,prequalified:(PDC_WORLD_RANK_ORDER[p[0]]||999)<=16,etSeeded:(PDC_WORLD_RANK_ORDER[p[0]]||999)<=16,rankOrder:PDC_WORLD_RANK_ORDER[p[0]]||999+i}))
+   .filter(p=>p.name!==player.name).sort((a,b)=>a.rankOrder-b.rankOrder);
+  let seeds=ranked.filter(p=>p.etSeeded).slice(0,16);
+  // Falls der eigene Spieler selbst zu den Top 16 gehört, ersetzt er seinen PDC-Datensatz.
+  const ownRank=PDC_WORLD_RANK_ORDER[player.name]||999;
+  const ownIsSeed=ownRank<=16;
+  if(ownIsSeed){
+   seeds=ranked.filter(p=>p.etSeeded).slice(0,15);
+   seeds.push({...player,id:player.id,isCareerUser:true,name:player.name,kind:"profile",avg:player.avg||75,country:player.country||data.career?.nationality,flag:player.flag||PDC_FLAGS[data.career?.nationality]||"🌍",spread:player.spread||20,finish:player.finish||.12,doubleSkill:Number(player.doubleSkill)||0,prequalified:true,etSeeded:true,rankOrder:ownRank});
+  }
+  const seedIds=new Set(seeds.map(p=>p.id));
+  let unseeded=ranked.filter(p=>!seedIds.has(p.id)&&!p.etSeeded);
+  // Rotation sorgt weiterhin für wechselnde Gegner, ohne die gesetzten Top 16 zu verlieren.
+  const shift=((data.career?.eventIndex||0)*17)%Math.max(1,unseeded.length);
+  unseeded=unseeded.slice(shift).concat(unseeded.slice(0,shift));
+  const required=ownIsSeed?32:31;
+  unseeded=unseeded.slice(0,required);
+  if(!ownIsSeed)unseeded.push({...player,id:player.id,isCareerUser:true,name:player.name,kind:"profile",avg:player.avg||75,country:player.country||data.career?.nationality,flag:player.flag||PDC_FLAGS[data.career?.nationality]||"🌍",spread:player.spread||20,finish:player.finish||.12,doubleSkill:Number(player.doubleSkill)||0,prequalified:false,etSeeded:false});
+  for(let i=unseeded.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[unseeded[i],unseeded[j]]=[unseeded[j],unseeded[i]];}
+  for(let i=seeds.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seeds[i],seeds[j]]=[seeds[j],seeds[i]];}
+  return [...seeds,...unseeded];
+ }
  const size=event.field-1;
- let pool=pdcPlayers.map((p,i)=>({id:"career_pdc_"+i,name:p[0],country:pdcCountry(p[0]),flag:pdcFlag(p[0]),kind:"pdc",avg:careerOpponentAvg(Math.max(45,Math.min(110,p[1]+careerPlayerFormModifier("career_pdc_"+i))),careerPdcOpponentBaseline()),spread:22,finish:.25})).filter(p=>p.id!==player.id);
- // Rotation ensures different opponents are omitted from the field across events.
+ let pool=pdcPlayers.map((p,i)=>({id:"career_pdc_"+i,name:p[0],country:pdcCountry(p[0]),flag:pdcFlag(p[0]),kind:"pdc",avg:careerOpponentAvg(Math.max(45,Math.min(110,p[1]+careerPlayerFormModifier("career_pdc_"+i))),careerPdcOpponentBaseline()),spread:22,finish:.25,prequalified:false})).filter(p=>p.id!==player.id);
  const shift=(data.career?.eventIndex||0)*17;
  pool=pool.slice(shift%pool.length).concat(pool.slice(0,shift%pool.length));
  pool=pool.slice(0,size);
- const entrants=[{...player,id:player.id,isCareerUser:true,name:player.name,kind:"profile",avg:player.avg||75,country:player.country||data.career?.nationality,flag:player.flag||PDC_FLAGS[data.career?.nationality]||"🌍",spread:player.spread||20,finish:player.finish||.12},...pool];
+ const entrants=[{...player,id:player.id,isCareerUser:true,name:player.name,kind:"profile",avg:player.avg||75,country:player.country||data.career?.nationality,flag:player.flag||PDC_FLAGS[data.career?.nationality]||"🌍",spread:player.spread||20,finish:player.finish||.12,doubleSkill:Number(player.doubleSkill)||0,prequalified:false},...pool];
  for(let i=entrants.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[entrants[i],entrants[j]]=[entrants[j],entrants[i]];}
  return entrants;
 }
 function careerRoundName(total,round){
+ if(total===48){return ["1. Runde – Last 48","2. Runde – Last 32","3. Runde – Last 16","Viertelfinale","Halbfinale","Finale"][round-1]||("Runde "+round);}
  const remaining=total/Math.pow(2,round-1);
  if(remaining===128)return "1. Runde";if(remaining===64)return "2. Runde";if(remaining===32)return "3. Runde";if(remaining===16)return "Achtelfinale";if(remaining===8)return "Viertelfinale";if(remaining===4)return "Halbfinale";if(remaining===2)return "Finale";return "Runde "+round;
 }
@@ -4519,11 +4948,22 @@ function startCareer(){
   if(entry){const name=entry[0];nationality=pdcCountry(name);player={id:"career_pdc_"+idx,name,country:nationality,flag:pdcFlag(name),kind:"profile",avg:entry[1],spread:22,finish:.25,pdcIndex:idx};}
  }
  if(!player)return alert("Bitte wähle einen eigenen Spieler oder einen PDC-Profi aus.");
+ if(!value.startsWith("pdc:")){
+  // Neuprofi: bewusst etwas unter dem etablierten Tour-Card-Niveau starten.
+  player.finish=.12;
+  player.doubleSkill=0;
+ }
  if(age!==null&&(!Number.isInteger(age)||age<16||age>99))return alert("Bitte gib ein gültiges Alter ab 16 Jahren ein.");
  if(data.career&&!data.career.finished&&!confirm("Eine neue Karriere starten? Die bisherige Karriere wird ersetzt."))return;
  const startsWithCard=value.startsWith("pdc:");
+ const reputationBase=careerStartingReputation(player.name,startsWithCard);
  const opponentAvgTarget=getGlobalOpponentAverage();
- data.career={playerId:player.id,playerName:player.name,playerData:player,opponentAvgTarget,nationality,age,season:2027,eventIndex:0,events:CAREER_EVENT_LIST.map((e,i)=>({...e,id:"career_event_"+i,status:"upcoming",place:null,points:0})),current:null,rankings:{pro:0,et:0,major:0},rankingTables:{pro:{},et:{},major:{}},history:[],finished:false,tourCard:startsWithCard,tourCardStatus:startsWithCard?"holder":"none",tourCardYears:startsWithCard?1:0,qschool:{status:startsWithCard?"not-required":"not-started",region:careerQSchoolRegion(nationality),firstStage:null,finalStage:null},secondaryTour:{challengeEligible:false,developmentEligible:age!==null&&age>=16&&age<=23,challengeEvents:0,developmentEvents:0,challengePoints:0,developmentPoints:0},developmentTour:{events:DEVELOPMENT_TOUR_EVENTS.map((e,i)=>({...e,id:"dev_event_"+i,status:"upcoming",prize:0,place:null})),eventIndex:0,ranking:0,rankingTable:{},active:null,history:[]},formHistory:[],youthProspects:makeYouthProspects(2027)};
+ // Eigene Karriere-Spieler starten auf dem eingestellten allgemeinen Niveau,
+ // nicht mit dem möglicherweise niedrigen Profil-Standardwert.
+ const careerStartAverage=startsWithCard?Number(player.avg)||75:Math.round((opponentAvgTarget+2.5)*10)/10;
+ if(!startsWithCard)player.avg=careerStartAverage;
+ data.career={oomVersion:2,reputationBase,careerDevelopmentVersion:1,careerDevelopment:{matches:0,wins:0,averageSum:0,averageCount:0,bestAverage:0,doubleAttempts:0,doubleHits:0,checkoutSkill:0,doubleSkill:0,averageGains:0,seasonAverageGains:0,startFinish:Number(player.finish)||.12,startDoubleSkill:Number(player.doubleSkill)||0,totalSkillGain:0,seasonSkillGain:0},careerStartAverage,playerId:player.id,playerName:player.name,playerData:player,opponentAvgTarget,nationality,age,season:2027,seasonsPlayed:1,retired:false,eventIndex:0,events:CAREER_EVENT_LIST.map((e,i)=>({...e,id:"career_event_"+i,status:"upcoming",place:null,points:0})),current:null,rankings:{pro:0,et:0,major:0},rankingTables:{pro:{},et:{},major:{}},history:[],careerStats:{},careerStatsVersion:1,finished:false,tourCard:startsWithCard,tourCardStatus:startsWithCard?"holder":"none",tourCardYears:startsWithCard?2:0,qschool:{status:startsWithCard?"not-required":"not-started",region:careerQSchoolRegion(nationality),firstStage:null,finalStage:null},secondaryTour:{challengeEligible:false,developmentEligible:false,challengeEvents:0,developmentEvents:0,challengePoints:0,developmentPoints:0},developmentTour:{events:DEVELOPMENT_TOUR_EVENTS.map((e,i)=>({...e,id:"dev_event_"+i,status:"upcoming",prize:0,place:null})),eventIndex:0,ranking:0,rankingTable:{},active:null,history:[]},formHistory:[],youthProspects:makeYouthProspects(2027)};
+ seedCareerOomStartingBalances(data.career);
  saveData();renderCareer();
 }
 const qSchoolFormerTourCardPlayers=[
@@ -4543,7 +4983,7 @@ function qSchoolGenericNames(count){
 }
 function qSchoolMakeDay(stage,day){
  const c=data.career, entrants=[];
- const me={id:c.playerId,name:c.playerName,avg:Number(c.playerData?.avg)||65,spread:20,finish:.18,kind:"profile",isCareerUser:true};
+ const me={id:c.playerId,name:c.playerName,avg:Number(c.playerData?.avg)||65,spread:20,finish:Number(c.playerData?.finish)||.12,doubleSkill:Number(c.playerData?.doubleSkill)||0,kind:"profile",isCareerUser:true};
  entrants.push(me);
  qSchoolFormerTourCardPlayers.forEach((name,i)=>{
   const avg=careerOpponentAvg(stage==="first"?65+Math.random()*20:68+Math.random()*22,stage==="first"?70:79);
@@ -4619,8 +5059,24 @@ function qSchoolSimulateMatch(mid){
  const c=data.career,day=c?.qschool?.active;if(!day)return;
  const matches=day.rounds[day.round],m=matches?.find(x=>x.id===mid&&x.status==="pending"&&(x.a.isCareerUser||x.b.isCareerUser));if(!m)return;
  const best=qSchoolBest(day.stage),sc=careerSimScore(m.a,best,m.b);
+ // Reine Simulation: Die Q-School soll für einen durchschnittlichen Karriereprofi
+ // im Mittel ungefähr drei Tour Cards aus fünf vollständigen Versuchen ermöglichen.
+ // Die Zielchance gilt nur für simulierte eigene Partien; echte Partien bleiben unverändert.
+ const userIsA=m.a.id===c.playerId;
+ const user=userIsA?m.a:m.b,opponent=userIsA?m.b:m.a;
+ const userLevel=adjustedOpponentAverage({...user,_simulationKind:"careerSim"},Number(user.avg)||70);
+ const opponentLevel=adjustedOpponentAverage({...opponent,_simulationKind:"careerSim"},Number(opponent.avg)||70);
+ const userWinChance=Math.max(.62,Math.min(.90,.77+(userLevel-opponentLevel)*.008));
+ const userWon=Math.random()<userWinChance;
+ const simulatedUserWon=userIsA?sc.a>sc.b:sc.b>sc.a;
+ if(simulatedUserWon!==userWon&&sc.stats?.a&&sc.stats?.b)[sc.stats.a,sc.stats.b]=[sc.stats.b,sc.stats.a];
+ const legsToWin=Math.ceil(best/2),loserLegs=Math.floor(Math.random()*legsToWin);
+ sc.a=userIsA?(userWon?legsToWin:loserLegs):(userWon?loserLegs:legsToWin);
+ sc.b=userIsA?(userWon?loserLegs:legsToWin):(userWon?legsToWin:loserLegs);
  m.status="done";m.result=sc;m.winner=sc.a>sc.b?m.a:m.b;
- if(m.winner.id!==c.playerId){day.userEliminated=true;qSchoolFinishDay(false);return;}
+ if(m.winner.id!==c.playerId)day.userEliminated=true;
+ awardCareerDevelopment(m);
+ if(m.winner.id!==c.playerId){qSchoolFinishDay(false);return;}
  qSchoolSimRound(day);qSchoolFinishRound();saveData();renderCareer();
 }
 function renderQSchoolBracket(day){
@@ -4642,7 +5098,9 @@ function completeCareerQSchoolMatch(winnerIndex){
  const scoreById={[a.id]:a.legs,[b.id]:b.legs};
  m.status="done";m.result={a:scoreById[m.a.id],b:scoreById[m.b.id]};m.winner=winner.id===m.a.id?{...m.a}:{...m.b};
  const userWon=winner.id===c.playerId;
- if(!userWon){day.userEliminated=true;qSchoolFinishDay(false);return;}
+ if(!userWon)day.userEliminated=true;
+ awardCareerDevelopment(m,game.players.find(p=>p.id===c.playerId));
+ if(!userWon){qSchoolFinishDay(false);return;}
  qSchoolSimRound(day);qSchoolFinishRound();
 }
 
@@ -4683,7 +5141,7 @@ function ensureCareerQSchoolNames(){
   })));
  });
 }
-function devTourEligible(c){return !!(c&&c.secondaryTour?.developmentEligible&&c.age!==null&&c.age>=16&&c.age<=23);}
+function devTourEligible(c){return !!(c&&c.tourCard===false&&c.qschool?.status==="failed"&&c.secondaryTour?.developmentEligible&&c.age!==null&&c.age>=16&&c.age<=23);}
 function devTourEnsureState(c){
  if(!c.developmentTour)c.developmentTour={events:DEVELOPMENT_TOUR_EVENTS.map((e,i)=>({...e,id:"dev_event_"+i,status:"upcoming",prize:0,place:null})),eventIndex:0,ranking:0,rankingTable:{},active:null,history:[]};
  const dt=c.developmentTour;
@@ -4779,7 +5237,7 @@ function renderDevelopmentTour(){
  area.innerHTML=`<div class="card"><h3>🏆 Winmau Development Tour 2027</h3><p>Du bist altersberechtigt. Die Saison umfasst 18 Events mit offener Auslosung. Alle 128 Teilnehmer erhalten Namen und bleiben über die Saison dieselben Spieler. Die Teilnehmer sind eine fiktive Simulation; die tatsächliche PDC-Meldeliste und Feldgröße können je Event abweichen.</p><p class="muted">PDC-Regel: Spieler in den Top 64 der Weltrangliste sind nicht startberechtigt. Dieser Ranglisten-Ausschluss wird im Spiel noch nicht automatisch mit einer echten PDC-Rangliste abgeglichen.</p><div class="stat-grid"><div class="stat">Events gespielt<strong>${dt.history.length}/18</strong></div><div class="stat">Preisgeld-Rangliste<strong>£${dt.ranking.toLocaleString("de-DE")}</strong></div><div class="stat">Nächstes Event<strong>${event?esc(event.name):"Saison beendet"}</strong></div></div>${activeHtml}${!active&&event?`<button class="btn red" onclick="startDevelopmentTourEvent()">${event.name} starten</button>`:""}<h4>Turnierkalender 2027</h4><div class="table-wrap"><table><thead><tr><th>#</th><th>Datum</th><th>Turnier</th><th>Ort</th><th>Status</th><th>Preisgeld</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted">Modus: Best of 7 bis einschließlich Letzte 16, danach Best of 9 ab Viertelfinale. Preisgeld pro Event: Sieger £3.000, Finalist £2.000, Halbfinale £1.000, Viertelfinale £750, Letzte 16 £500, Letzte 32 £300, Letzte 64 £150, Letzte 128 £100.</p><h4>Aktuelle Preisgeldrangliste</h4><div class="table-wrap"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Preisgeld</th></tr></thead><tbody>${Object.values(dt.rankingTable).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name)).slice(0,10).map((r,i)=>`<tr ${r.id===c.playerId?'style="font-weight:bold;background:#c9f0d9;color:#173b2b"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td>£${Number(r.points||0).toLocaleString("de-DE")}</td></tr>`).join("")||"<tr><td colspan=3>Noch keine Ergebnisse</td></tr>"}</tbody></table></div><p class="muted">Am Saisonende erhalten die zwei bestplatzierten noch nicht anderweitig qualifizierten Spieler eine Tour Card für zwei Jahre. Die drei höchstplatzierten Spieler erhalten eine Einladung zur Weltmeisterschaft. Preisgeld wird pro Event zur einjährigen Rangliste addiert.</p></div>`;
 }
 
-function skipCareerEvent(){const c=data.career;if(!c||c.current||c.finished)return;const event=c.events[c.eventIndex];if(!event)return;if(!confirm(`Möchtest du „${event.name}“ wirklich auslassen? Du erhältst dafür keine Ranglistenpunkte.`))return;event.status="skipped";event.place=null;event.points=0;c.history.push({name:event.name,series:event.series,place:null,points:0,skipped:true});c.eventIndex++;if(c.eventIndex>=c.events.length)c.finished=true;saveData();renderCareer();}
+function skipCareerEvent(){const c=data.career;if(!c||c.current||c.finished)return;const event=c.events[c.eventIndex];if(!event)return;if(!confirm(`Möchtest du „${event.name}“ wirklich auslassen? Du erhältst dafür keine Ranglistenpunkte.`))return;event.status="skipped";event.place=null;event.points=0;c.history.push({name:event.name,series:event.series,place:null,points:0,skipped:true,season:c.season});c.eventIndex++;if(c.eventIndex>=c.events.length)c.finished=true;saveData();renderCareer();}
 function getCareerSaveSlots(){
  try{const x=JSON.parse(localStorage.getItem(CAREER_SLOTS_KEY)||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}
 }
@@ -4790,22 +5248,35 @@ function saveCurrentCareer(){
  if(!name||!name.trim())return;
  const slots=getCareerSaveSlots();
  slots.unshift({id:uid(),name:name.trim(),savedAt:new Date().toISOString(),career:JSON.parse(JSON.stringify(data.career))});
- try{putCareerSaveSlots(slots);renderCareer();alert("Karriere „"+name.trim()+"“ wurde gespeichert.");}
- catch(e){alert("Die Karriere konnte nicht gespeichert werden. Möglicherweise ist der Browserspeicher voll.");}
+ try{putCareerSaveSlots(slots);renderCareer();renderStorageUsage();alert("Karriere „"+name.trim()+"“ wurde gespeichert.");}
+ catch(e){showStorageWarning("Die separate Karriere-Sicherung konnte nicht gespeichert werden. Exportiere deine Daten und prüfe den freien Browser-Speicher.");alert("Die Karriere konnte nicht gespeichert werden. Möglicherweise ist der Browserspeicher voll.");renderStorageUsage();}
 }
 function loadCareerSave(id){
  const slot=getCareerSaveSlots().find(x=>x.id===id);if(!slot?.career)return;
  if(data.career&&!confirm("Die aktuelle Karriere wird durch „"+slot.name+"“ ersetzt. Fortfahren?"))return;
- data.career=JSON.parse(JSON.stringify(slot.career));saveData();renderCareer();alert("Karriere „"+slot.name+"“ wurde geladen.");
+ data.career=JSON.parse(JSON.stringify(slot.career));normalizeCareerSkillProgress(data.career);saveData();renderCareer();alert("Karriere „"+slot.name+"“ wurde geladen. Spielerentwicklung wurde geprüft.");
 }
 function deleteCareerSave(id){
  const slots=getCareerSaveSlots(),slot=slots.find(x=>x.id===id);if(!slot)return;
  if(!confirm("Gespeicherte Karriere „"+slot.name+"“ wirklich löschen?"))return;
- putCareerSaveSlots(slots.filter(x=>x.id!==id));renderCareer();
+ try{putCareerSaveSlots(slots.filter(x=>x.id!==id));renderCareer();renderStorageUsage();}
+ catch(e){showStorageWarning("Die gespeicherte Karriere konnte nicht aus der Liste entfernt werden.");}
 }
 function renderCareerSavePanel(){
  const slots=getCareerSaveSlots();
  return `<div class="card" style="margin-top:12px"><h3>💾 Karriere-Spielstände</h3><p class="muted">Speichere mehrere Karrieren unabhängig voneinander und setze sie später genau dort fort.</p><button class="btn red" onclick="saveCurrentCareer()" ${data.career?"":"disabled"}>Aktuelle Karriere speichern</button>${slots.length?`<div class="table-wrap"><table><thead><tr><th>Gespeicherte Karriere</th><th>Spieler / Saison</th><th>Aktionen</th></tr></thead><tbody>${slots.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.career?.playerName||"Unbekannt")} · ${esc(String(x.career?.season||""))}</td><td><button class="btn small light" onclick="loadCareerSave('${x.id}')">Laden</button> <button class="btn small" onclick="deleteCareerSave('${x.id}')">Löschen</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Noch keine Karrieren gespeichert.</p>`}</div>`;
+}
+
+function renderCareerSeasonSummary(c){
+ if(!c)return "";
+ const rows=(c.history||[]).filter(x=>!x.skipped&&(x.season==null||Number(x.season)===Number(c.season)));
+ const tierCount=t=>rows.filter(x=>Number(x.place)===t).length;
+ const titles=tierCount(0),finals=tierCount(1),semis=tierCount(2),quarters=tierCount(3);
+ const recent=rows.slice(-5).reverse();
+ const dev=c.careerDevelopment||{};
+ const avg=Number(c.playerData?.avg||c.careerStartAverage||0);
+ const start=Number(c.careerStartAverage||avg);
+ return `<div class="card"><h3>📊 Saisonbilanz ${Number(c.season)||2027}</h3><div class="stat-grid"><div class="stat">Turniere<strong>${rows.length}</strong></div><div class="stat">Titel<strong>${titles}</strong></div><div class="stat">Finals<strong>${finals}</strong></div><div class="stat">Halbfinals<strong>${semis}</strong></div><div class="stat">Viertelfinals<strong>${quarters}</strong></div><div class="stat">Average-Entwicklung<strong>${avg.toFixed(1)}</strong><small>Start: ${start.toFixed(1)} · ${avg>=start?"+":""}${(avg-start).toFixed(1)}</small></div></div><h4>Letzte Turnierergebnisse</h4>${recent.length?recent.map(x=>`<div class="item-row"><span>${esc(x.name)}</span><strong>${x.place===0?"🏆 Turniersieg":x.place===1?"Finale":x.place===2?"Halbfinale":x.place===3?"Viertelfinale":`Platzierungsstufe ${Number(x.place)+1}`}</strong></div>`).join(""):`<p class="muted">Deine Saisonbilanz wird mit dem ersten abgeschlossenen Turnier gefüllt.</p>`}</div>`;
 }
 
 function renderCareer(){
@@ -4813,10 +5284,11 @@ function renderCareer(){
  const old=document.getElementById("careerPlayerSelect")?.value;
  const options=`<optgroup label="Eigene Spieler">${data.players.map(p=>`<option value="profile:${p.id}">${esc(p.name)}</option>`).join("")}</optgroup><optgroup label="Aktive PDC-Profis">${pdcPlayers.map((p,i)=>`<option value="pdc:${i}">${esc(p[0])} · ${esc(countryDisplay(pdcCountry(p[0])))}</option>`).join("")}</optgroup>`;
  const c=data.career;
- if(c){c.formHistory=c.formHistory||[];c.youthProspects=c.youthProspects||makeYouthProspects(c.season||2027);}
+ const seasonHistory=c?(c.history||[]).filter(x=>Number(x.season||c.season)===Number(c.season)):[];
+ if(c){normalizeCareerSkillProgress(c);c.formHistory=c.formHistory||[];c.youthProspects=c.youthProspects||makeYouthProspects(c.season||2027);if(c.reputationBase==null)c.reputationBase=careerStartingReputation(c.playerName,String(c.playerId||"").startsWith("career_pdc_"));if(c.seasonsPlayed==null)c.seasonsPlayed=Math.max(1,Number(c.season||2027)-2026);if(c.retired==null)c.retired=false;}
  if(c&&c.tourCard===undefined){c.tourCard=true;c.tourCardStatus="holder";c.tourCardYears=1;saveData();}
- setup.innerHTML=c?`<div class="stat-grid"><div class="stat">Saison<strong>${c.season}</strong></div><div class="stat">Spieler<strong style="font-size:18px">${esc(c.playerName)}</strong><small>${PDC_FLAGS[c.nationality]||"🌍"} ${esc(c.nationality||"Nationalität offen")}</small></div><div class="stat">Turniere erledigt<strong>${c.history.length}/${c.events.length}</strong></div><div class="stat">Titel<strong>${c.history.filter(x=>x.place===0).length}</strong></div><div class="stat">Ruf<strong>${careerReputation(c)}</strong><small>${careerReputationLabel(c)}</small></div><div class="stat">Gegner-Average<strong>${getGlobalOpponentAverageRange().label}</strong><small>zufälliger Wert pro Partie</small></div><div class="stat">Events<strong>${c.history.filter(x=>!x.skipped).length}</strong></div></div><div class="actions"><button class="btn red" onclick="startCareerEvent()" ${(c.finished||c.tourCard===false)?"disabled":""}>${c.current?"Aktuelles Turnier öffnen":"Nächstes Turnier starten"}</button>${!c.current&&!c.finished&&c.events[c.eventIndex]?`<button class="btn light" onclick="skipCareerEvent()">Dieses Turnier auslassen</button>`:""}<button class="btn light" onclick="careerReset()">Neue Karriere</button></div>${renderCareerSavePanel()}`:
- `<label for="careerPlayerSelect">Spieler für deine Karriere auswählen</label><select id="careerPlayerSelect" onchange="updateCareerNationalityFromSelection()">${options}</select><label for="careerNationality">Nationalität (bei eigenen Spielern)</label><select id="careerNationality">${Object.keys(PDC_COUNTRY_GROUPS).sort((a,b)=>a.localeCompare(b,"de")).map(x=>`<option value="${esc(x)}" ${x==="Deutschland"?"selected":""}>${PDC_FLAGS[x]||"🌍"} ${esc(countryDisplay(x))}</option>`).join("")}</select><label for="careerAge">Alter am 4. Januar 2027 (nur für Development-Tour-Berechtigung)</label><input id="careerAge" type="number" min="16" max="99" placeholder="Alter eintragen – optional"><label for="careerOpponentAvg" style="margin-top:12px">Gegner-Average in allen Modi: <strong><span id="careerOpponentAvgLabel">70–75</span></strong></label><select id="careerOpponentAvg" onchange="setGlobalOpponentAverage(this.value)">${Array.from({length:16},(_,i)=>`<option value="${30+i*5}" ${30+i*5===getGlobalOpponentAverage()?"selected":""}>${30+i*5}–${35+i*5}</option>`).join("")}</select><p class="muted">Jeder Gegner spielt pro Partie einen zufälligen Average innerhalb des ausgewählten 5-Punkte-Bereichs. Die Einstellung gilt auch für Q-School, Development Tour und alle PDC-Turniere.</p><p class="muted">Eigene Spieler starten ohne Tour Card und müssen sich über die Q-School qualifizieren. Aktive PDC-Profis starten mit ihrer Tour Card.</p><button class="btn red" onclick="startCareer()">Karriere starten</button>${renderCareerSavePanel()}`;
+ setup.innerHTML=c?`<div class="stat-grid"><div class="stat">Saison<strong>${c.season}</strong></div><div class="stat">Spieler<strong style="font-size:18px">${esc(c.playerName)}</strong><small>${PDC_FLAGS[c.nationality]||"🌍"} ${esc(c.nationality||"Nationalität offen")}</small></div><div class="stat">Dein Karriere-Average<strong>${Number(c.playerData?.avg||c.careerStartAverage||50).toFixed(1)}</strong><small>${c.careerDevelopmentVersion===1?"leistungsabhängige Entwicklung":"Bestandsspielstand"}</small></div><div class="stat">Turniere erledigt<strong>${seasonHistory.length}/${c.events.length}</strong></div><div class="stat">Titel<strong>${seasonHistory.filter(x=>x.place===0).length}</strong></div><div class="stat">Ruf<strong>${careerReputation(c)}</strong><small>${careerReputationLabel(c)}</small></div><div class="stat">Events<strong>${seasonHistory.filter(x=>!x.skipped).length}</strong></div></div>${renderCareerDevelopmentPanel(c)}${renderCareerSeasonSummary(c)}<div class="actions"><button class="btn red" onclick="startCareerEvent()" ${(c.finished||c.tourCard===false)?"disabled":""}>${c.current?"Aktuelles Turnier öffnen":"Nächstes Turnier starten"}</button>${!c.current&&!c.finished&&c.events[c.eventIndex]?`<button class="btn light" onclick="skipCareerEvent()">Dieses Turnier auslassen</button>`:""}${!c.finished&&!c.retired&&c.tourCard!==false?`<button class="btn light" onclick="simulateEntireCareerSeason()">Gesamte Saison simulieren</button>`:""}${!c.finished&&!c.retired&&c.tourCard===false&&c.qschool?.status==="failed"?`<button class="btn red" onclick="finishSeasonWithoutTourCard()">Saison ohne Tour Card beenden</button>`:""}${c.finished&&!c.retired?`<button class="btn light" onclick="retireCareer()">🏁 Karriere beenden und in den Ruhestand gehen</button>${Number(c.seasonsPlayed||1)<30?`<button class="btn red" onclick="startNextCareerSeason()">Saison ${Number(c.season)+1} starten</button>`:`<p class="notice"><strong>30 von 30 Saisons erreicht.</strong> Deine Karriere kann nicht weitergeführt werden. Du kannst sie jetzt in den Ruhestand schicken.</p>`}`:""}${c.retired?`<div class="notice"><strong>🏁 Karriere beendet – Ruhestand</strong><p>${esc(c.playerName)} hat nach ${Number(c.seasonsPlayed||1)} Saison(s) seine Karriere beendet. Alle Ergebnisse und Rekorde bleiben erhalten.</p></div>`:""}<button class="btn light" onclick="careerReset()">Neue Karriere</button></div>${renderCareerSavePanel()}`:
+ `<label for="careerPlayerSelect">Spieler für deine Karriere auswählen</label><select id="careerPlayerSelect" onchange="updateCareerNationalityFromSelection()">${options}</select><label for="careerNationality">Nationalität (bei eigenen Spielern)</label><select id="careerNationality">${Object.keys(PDC_COUNTRY_GROUPS).sort((a,b)=>a.localeCompare(b,"de")).map(x=>`<option value="${esc(x)}" ${x==="Deutschland"?"selected":""}>${PDC_FLAGS[x]||"🌍"} ${esc(countryDisplay(x))}</option>`).join("")}</select><label for="careerAge">Alter am 4. Januar 2027 (nur für Development-Tour-Berechtigung)</label><input id="careerAge" type="number" min="16" max="99" placeholder="Alter eintragen – optional"><p class="muted">Allgemeines Niveau: ${getGlobalOpponentAverageRange().label}. Die Spielerstärke aller Gegner wird automatisch berücksichtigt; eine manuelle Vorgabe ist im Schnellen Spiel pro Gegner möglich.</p><p class="muted">Eigene Spieler starten ohne Tour Card und müssen sich über die Q-School qualifizieren. Aktive PDC-Profis starten mit ihrer Tour Card.</p><button class="btn red" onclick="startCareer()">Karriere starten</button>${renderCareerSavePanel()}`;
  if(!c){document.getElementById("careerQSchool").innerHTML="";document.getElementById("careerDevelopmentTour").innerHTML="";["careerDashboard","careerEvent","careerNews","careerWorldRank","careerProRank","careerEtRank","careerMajorRank"].forEach(id=>document.getElementById(id).innerHTML="<p class='muted'>Starte zuerst deine Karriere.</p>");return;}
  const qs=c.qschool||{status:c.tourCard?"not-required":"not-started",region:careerQSchoolRegion(c.nationality)};
  ensureCareerQSchoolNames();
@@ -4832,9 +5304,9 @@ function renderCareer(){
   const canStart=!active&&!c.tourCard&&!["failed","qualified"].includes(qs.status);
   let button="";
   if(canStart){if(qs.status==="not-started"||qs.status==="first-stage")button=`<button class="btn red" onclick="startCareerQSchoolDay()">${firstDays.length?"Nächsten First-Stage-Tag starten":"First Stage – Tag 1 starten"}</button>`;else if(qs.status==="final-stage-ready"||qs.status==="final-stage")button=`<button class="btn red" onclick="startCareerQSchoolDay()">${finalDays.length?"Nächsten Final-Stage-Tag starten":"Final Stage – Tag 1 starten"}</button>`;}
-  document.getElementById("careerQSchool").innerHTML=`<div class="card"><h3>🎯 PDC Qualifying School 2027 – ${esc(qs.region||careerQSchoolRegion(c.nationality))}</h3><p>Die Q-School ist jetzt spielbar. Du bestreitest deine eigenen Partien; alle anderen Begegnungen werden automatisch simuliert. Jeder Tag ist ein K.-o.-Turnier mit 128 Teilnehmern. Das ist eine kompakte Spielfeld-Umsetzung im Spiel und keine vollständige Abbildung der realen Teilnehmerzahl oder der offiziellen Ranglistenvergabe.</p><p class="muted">First Stage: bis zu drei Tage. Final Stage: bis zu vier Tage. Deine Partien werden mit den PDC-Distanzen gespielt: Best of 9 in der First Stage und Best of 11 in der Final Stage.</p>${firstDays.length?`<h4>First Stage</h4><p>${firstDays.map(d=>`Tag ${d.day}: ${d.advanced?"Viertelfinale erreicht – Final Stage qualifiziert":"ausgeschieden"}`).join(" · ")}</p>${firstDays.map(d=>d.bracket?`<details><summary>Turnierbaum First Stage – Tag ${d.day}</summary>${renderQSchoolBracket(d.bracket)}</details>`:"").join("")}`:""}${finalDays.length?`<h4>Final Stage</h4><p>${finalDays.map(d=>`Tag ${d.day}: ${d.card?"Tour Card gewonnen":"ausgeschieden"}`).join(" · ")}</p>${finalDays.map(d=>d.bracket?`<details><summary>Turnierbaum Final Stage – Tag ${d.day}</summary>${renderQSchoolBracket(d.bracket)}</details>`:"").join("")}`:""}${activeHtml}${button}<div class="notice"><strong>Ohne Tour Card:</strong> Nach erfolgloser Q-School kannst du auf der Challenge Tour antreten. Bei passendem Alter steht dir zusätzlich die Development Tour offen.</div>${c.secondaryTour?.challengeEligible?`<p class="good"><strong>Challenge Tour:</strong> Du bist teilnahmeberechtigt.</p>`:""}${c.secondaryTour?.developmentEligible?`<p class="good"><strong>Development Tour:</strong> Du bist aufgrund deines Alters teilnahmeberechtigt.</p>`:""}${qs.status==="failed"?`<p class="muted">Die Q-School ist beendet. Du kannst im nächsten Karrierejahr erneut antreten.</p>`:""}</div>`;
+  document.getElementById("careerQSchool").innerHTML=`<div class="card"><h3>🎯 PDC Qualifying School ${Number(c.season)||2027} – ${esc(qs.region||careerQSchoolRegion(c.nationality))}</h3><p>Die Q-School ist jetzt spielbar. Du bestreitest deine eigenen Partien; alle anderen Begegnungen werden automatisch simuliert. Jeder Tag ist ein K.-o.-Turnier mit 128 Teilnehmern. Das ist eine kompakte Spielfeld-Umsetzung im Spiel und keine vollständige Abbildung der realen Teilnehmerzahl oder der offiziellen Ranglistenvergabe.</p><p class="muted">First Stage: bis zu drei Tage. Final Stage: bis zu vier Tage. Deine Partien werden mit den PDC-Distanzen gespielt: Best of 9 in der First Stage und Best of 11 in der Final Stage.</p>${firstDays.length?`<h4>First Stage</h4><p>${firstDays.map(d=>`Tag ${d.day}: ${d.advanced?"Viertelfinale erreicht – Final Stage qualifiziert":"ausgeschieden"}`).join(" · ")}</p>${firstDays.map(d=>d.bracket?`<details><summary>Turnierbaum First Stage – Tag ${d.day}</summary>${renderQSchoolBracket(d.bracket)}</details>`:"").join("")}`:""}${finalDays.length?`<h4>Final Stage</h4><p>${finalDays.map(d=>`Tag ${d.day}: ${d.card?"Tour Card gewonnen":"ausgeschieden"}`).join(" · ")}</p>${finalDays.map(d=>d.bracket?`<details><summary>Turnierbaum Final Stage – Tag ${d.day}</summary>${renderQSchoolBracket(d.bracket)}</details>`:"").join("")}`:""}${activeHtml}${button}${c.tourCardStatus==="lost"?`<div class="bad"><strong>Tour Card verloren:</strong> Du hast die Top 64 der allgemeinen PDC Order of Merit zum Ende der Laufzeit verpasst. Über die Q-School kannst du dir die Tour Card zurückholen.</div>`:""}<div class="notice"><strong>Ohne Tour Card:</strong> Nach erfolgloser Q-School kannst du auf der Challenge Tour antreten. Bei passendem Alter steht dir zusätzlich die Development Tour offen.</div>${c.secondaryTour?.challengeEligible?`<p class="good"><strong>Challenge Tour:</strong> Du bist teilnahmeberechtigt.</p>`:""}${c.secondaryTour?.developmentEligible?`<p class="good"><strong>Development Tour:</strong> Du bist aufgrund deines Alters teilnahmeberechtigt.</p>`:""}${qs.status==="failed"?`<p class="muted">Die Q-School ist für diese Saison beendet. Beende das Jahr ohne Tour Card; im nächsten Karrierejahr kannst du erneut antreten.</p>`:""}</div>`;
  }else{
-  document.getElementById("careerQSchool").innerHTML=`<div class="card"><h3>🏆 Tour Card gesichert</h3><p>${esc(c.playerName)} ist Tour-Card-Holder und für die Pro Tour spielberechtigt.</p><p class="muted">Tour-Card-Laufzeit im Karrieremodus: ${c.tourCardYears||1} Jahr(e) hinterlegt. Die Verlängerung bzw. der Verlust wird in der Saisonverwaltung weitergeführt.</p></div>`;
+  document.getElementById("careerQSchool").innerHTML=`<div class="card"><h3>🏆 Tour Card gesichert</h3><p>${esc(c.playerName)} ist Tour-Card-Holder und für die Pro Tour spielberechtigt.</p><p class="muted">Verbleibende Laufzeit: ${Math.max(0,Number(c.tourCardYears)||0)} Saison(en). Nach Ablauf behalten die Top 64 der allgemeinen PDC Order of Merit ihre Tour Card für zwei weitere Saisons. Außerhalb der Top 64 geht es zurück in die Q-School.</p></div>`;
  }
  ensureCareerQSchoolNames();
  renderDevelopmentTour();
@@ -4844,7 +5316,7 @@ function renderCareer(){
  renderPdcWorld();
  document.getElementById("careerNews").innerHTML=(c.history||[]).slice(-10).reverse().map(h=>`<div class="item-row"><span>${h.skipped?"⏭️ ":"📰 "}${esc(h.name)}</span><strong>${h.skipped?"Ausgelassen":h.place===0?"Turniersieg":`Platzierungsstufe ${h.place+1}`} · ${Number(h.points||0).toLocaleString("de-DE")} Punkte</strong></div>`).join("")||"Noch keine Karriere-Ergebnisse.";
  const worldRows=Object.values(c.rankingTables?.pro||{}).concat(Object.values(c.rankingTables?.et||{}),Object.values(c.rankingTables?.major||{})).reduce((a,r)=>{const x=a.find(z=>z.id===r.id);if(x)x.points+=r.points;else a.push({...r});return a;},[]).sort((a,b)=>b.points-a.points);
- document.getElementById("careerWorldRank").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Karrierepunkte</th></tr></thead><tbody>${worldRows.slice(0,20).map((r,i)=>`<tr ${r.id===c.playerId?'style="font-weight:bold;background:#c9f0d9;color:#173b2b"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.points.toLocaleString("de-DE")}</td></tr>`).join("")||"<tr><td colspan=3>Noch keine Ranglistenpunkte</td></tr>"}</tbody></table></div>`;
+ document.getElementById("careerWorldRank").innerHTML=c.oomVersion===2?renderCareerOrderOfMerit(c):`<div class="table-wrap"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Karrierepunkte</th></tr></thead><tbody>${worldRows.slice(0,20).map((r,i)=>`<tr ${r.id===c.playerId?'style="font-weight:bold;background:#c9f0d9;color:#173b2b"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.points.toLocaleString("de-DE")}</td></tr>`).join("")||"<tr><td colspan=3>Noch keine Ranglistenpunkte</td></tr>"}</tbody></table></div>`;
  if(c.current)renderCareerEvent();else document.getElementById("careerEvent").innerHTML="<div class='card'><h3>Turnierkalender</h3><p class='muted'>Starte das nächste Event, um den Turnierbaum zu erzeugen.</p></div>";
 }
 function renderPdcWorld(){
@@ -4857,9 +5329,8 @@ function renderPdcWorld(){
  (data.leagues||[]).filter(l=>l.champion).forEach(l=>news.push({date:l.created||new Date().toISOString(),text:`${l.champion.name||l.champion} gewinnt ${l.name}.`,tag:"Liga"}));
  (c?.history||[]).slice(-8).forEach(h=>news.push({date:h.date||new Date().toISOString(),text:`${h.skipped?"Turnier ausgelassen":h.place===0?`Titelgewinn bei ${h.name}`:`${h.name}: Platzierungsstufe ${h.place+1}`} – ${h.points||0} Ranglistenpunkte.`,tag:"Karriere"}));
  news.sort((a,b)=>new Date(b.date)-new Date(a.date));
- const players={};form.forEach(x=>{players[x.id]??={id:x.id,name:x.name,country:x.country,points:0,titles:0,results:[]};players[x.id].points+=Number(x.points)||0;if(x.tier===0)players[x.id].titles++;players[x.id].results.push(x);});
- const ranked=Object.values(players).sort((a,b)=>b.points-a.points);
- const formRows=ranked.map(p=>({...p,last:p.results.slice(-5),modifier:careerPlayerFormModifier(p.id)})).sort((a,b)=>b.modifier-a.modifier||b.points-a.points).slice(0,10);
+ const ranked=Object.values(c?.careerStats||{}).map(x=>({...x,results:form.filter(r=>r.id===x.id).slice(-5)})).sort((a,b)=>b.points-a.points||b.titles-a.titles);
+ const formRows=ranked.filter(p=>p.results.length).map(p=>({...p,last:p.results.slice(-5),modifier:careerPlayerFormModifier(p.id)})).sort((a,b)=>b.modifier-a.modifier||b.points-a.points).slice(0,10);
  const countryRows={};ranked.forEach(p=>{const country=p.country||"Unbekannt";countryRows[country]??={country,players:0,points:0,titles:0};countryRows[country].players++;countryRows[country].points+=p.points;countryRows[country].titles+=p.titles;});
  const nations=Object.values(countryRows).sort((a,b)=>b.points-a.points);
  const awards=ranked.length?[
@@ -4890,7 +5361,7 @@ function renderPdcWorld(){
  section("🌱 Nachwuchsspieler",youth.length?`<p class="muted">Fiktive Nachwuchstalente der Spielsaison – keine echten PDC-Spieler. Sie bilden einen simulierten Talentpool.</p><div class="table-wrap"><table><thead><tr><th>Spieler</th><th>Land</th><th>Alter</th><th>Ausgangs-Average</th></tr></thead><tbody>${youth.map(p=>`<tr><td>${esc(p.name)}</td><td>${PDC_FLAGS[p.country]||"🌍"} ${esc(p.country)}</td><td>${p.age}</td><td>${p.avg}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Starte eine Karriere, um den Nachwuchspool der Saison zu erzeugen.</p>`)+
  section("📜 Karrierechronik",chronicle.length?chronicle.map(h=>`<div class="item-row"><span><strong>${esc(h.name)}</strong><br>${h.skipped?"Ausgelassen":h.place===0?"Turniersieg":`Platzierungsstufe ${h.place+1}`}</span><span>${Number(h.points||0).toLocaleString("de-DE")} Punkte</span></div>`).join(""):`<p class="muted">Deine Karrierechronik beginnt mit deinem ersten abgeschlossenen Turnier.</p>`)+
  section("🏆 Historische Turniersieger",(data.pdcArchive?.eventWinners||[]).slice().reverse().slice(0,20).map(w=>`<div class="item-row"><span><strong>${esc(w.event)}</strong><br>${esc(w.name)}</span><span>${w.season}${w.kind?` · ${esc(w.kind)}`:""}</span></div>`).join("")||`<p class="muted">Hier werden die Sieger deiner abgeschlossenen Karriere-Turniere über mehrere Karrieren hinweg gesammelt.</p>`)+
- section("♾️ Ewige PDC-Rangliste",(()=>{const totals={};(data.pdcArchive?.careerResults||[]).forEach(r=>{const k=r.id||r.name;totals[k]??={id:k,name:r.name,country:r.country||"Unbekannt",points:0,titles:0,events:0};totals[k].points+=Number(r.points)||0;totals[k].events++;if(Number(r.tier)===0)totals[k].titles++;});const rows=Object.values(totals).sort((a,b)=>b.points-a.points||b.titles-a.titles).slice(0,15);return rows.length?`<div class="table-wrap"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Turniere</th><th>Titel</th><th>Punkte</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.events}</td><td>${r.titles}</td><td>${r.points.toLocaleString("de-DE")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Die ewige Rangliste wird ab deiner ersten abgeschlossenen Karriere-Veranstaltung aufgebaut.</p>`;})())+
+ section("♾️ Ewige PDC-Rangliste",(()=>{const rows=(data.pdcArchive?.careerResults||[]).slice().sort((a,b)=>b.points-a.points||b.titles-a.titles).slice(0,15);return rows.length?`<div class="table-wrap"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Turniere</th><th>Titel</th><th>Punkte</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.events}</td><td>${r.titles}</td><td>${r.points.toLocaleString("de-DE")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Die ewige Rangliste wird ab deiner ersten abgeschlossenen Karriere-Veranstaltung aufgebaut.</p>`;})())+
  section("🏅 Karriere-Meilensteine",(()=>{if(!c)return `<p class="muted">Starte eine Karriere, um persönliche Meilensteine zu sammeln.</p>`;const wins=(c.history||[]).filter(x=>x.place===0).length,events=(c.history||[]).length,pts=Object.values(c.rankings||{}).reduce((a,b)=>a+(Number(b)||0),0),milestones=[{n:"Erstes Turnier",ok:events>=1,d:`${events} Turniere abgeschlossen`},{n:"Erster Titel",ok:wins>=1,d:`${wins} Turniersiege`},{n:"100 Karriere-Turniere",ok:events>=100,d:`${events}/100`},{n:"10.000 Ranglistenpunkte",ok:pts>=10000,d:`${pts.toLocaleString("de-DE")} Punkte`},{n:"Nummer 1 im eigenen Land",ok:false,d:"Wird mit einer vollständigen nationalen Saisonwertung freigeschaltet"}];return milestones.map(m=>`<div class="item-row"><span>${m.ok?"✅":"🔒"} <strong>${m.n}</strong><br><small>${m.d}</small></span><span>${m.ok?"Erreicht":"Offen"}</span></div>`).join("");})());
 }
 
@@ -4922,10 +5393,10 @@ function renderCareerEvent(){
   const score=m.result?`${m.result.a} : ${m.result.b}`:"–";
   const aWon=m.winner?.id===m.a.id,bWon=m.winner?.id===m.b.id;
   return `<div class="item-row" style="display:block;border-bottom:1px solid var(--line,#ddd);padding:8px 4px"><div style="font-weight:${aWon?900:500};color:${aWon?'#16834a':'inherit'}">${esc(m.a.name)}</div><div style="font-size:12px;color:var(--muted,#777)">${m.status==="done"?esc(score):"vs."}</div><div style="font-weight:${bWon?900:500};color:${bWon?'#16834a':'inherit'}">${esc(m.b.name)}</div></div>`;
- }).join("")}</div>`).join("");
+ }).join("")}</div>${ri===0&&cur.byePlayers?.length?`<div class="card" style="min-width:220px;flex:1"><h4>Gesetzt – Freilos</h4>${cur.byePlayers.map(p=>`<div class="item-row" style="padding:8px 4px">${esc(p.name)}</div>`).join("")}</div>`:""}`).join("");
  const currentMatches=rounds[cur.round]||[];
  const pending=currentMatches.find(m=>m.status==="pending"&&(m.a.isCareerUser||m.b.isCareerUser));
- root.innerHTML=`<div class="card"><h3>🏆 ${esc(event.name)} – Turnierbaum</h3><p class="muted">Runde ${cur.round+1} von ${rounds.length||1}. Alle Partien ohne deine Beteiligung werden automatisch simuliert.</p><div class="actions"><button class="btn light" onclick="simulateCareerTournament()">Gesamtes Turnier simulieren</button></div><div style="display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding:8px 0">${tree}</div>${pending?`<div class="notice"><strong>Dein nächstes Spiel</strong><p>${esc(pending.a.name)} gegen ${esc(pending.b.name)} · ${esc(careerRoundName(event.field,cur.round+1))} · Best of ${careerBest(event,cur.round+1,rounds.length)}</p><div class="actions"><button class="btn red" onclick="playCareerMatch('${pending.id}')">Selbst spielen</button><button class="btn light" onclick="simulateCareerMatch('${pending.id}')">Simulieren</button></div></div>`:`<p class="good">Die Runde wird abgeschlossen und die nächste Runde vorbereitet …</p>`}</div>`;
+ root.innerHTML=`<div class="card"><h3>🏆 ${esc(event.name)} – Turnierbaum</h3><p class="muted">Runde ${cur.round+1} von ${rounds.length||1}. Alle Partien ohne deine Beteiligung werden automatisch simuliert.</p><div class="actions career-event-controls"><button class="btn light" onclick="simulateCareerTournament()">Gesamtes Turnier simulieren</button></div><div style="display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding:8px 0">${tree}</div>${pending?`<div class="notice"><strong>Dein nächstes Spiel</strong><p>${esc(pending.a.name)} gegen ${esc(pending.b.name)} · ${esc(careerRoundName(event.field,cur.round+1))} · Best of ${careerBest(event,cur.round+1,rounds.length)}</p><div class="actions career-user-actions"><button class="btn red" onclick="playCareerMatch('${pending.id}')">Selbst spielen</button><button class="btn light" onclick="simulateCareerMatch('${pending.id}')">Simulieren</button></div></div>`:`<p class="good">Die Runde wird abgeschlossen und die nächste Runde vorbereitet …</p>`}</div>`;
 }
 function advanceCareerRound(){
  const c=data.career,cur=c?.current;if(!cur)return;
@@ -4954,14 +5425,21 @@ function advanceCareerRound(){
 }
 
 function startCareerEvent(){
- const c=data.career;if(!c)return;
+ const c=data.career;if(!c||c.finished||c.retired)return;
  if(c.tourCard===false){alert("Für dieses Pro-Tour- bzw. Major-Event benötigst du eine Tour Card oder eine gesonderte Qualifikation. Spiele zuerst die Q-School.");return;}
  if(c.current){renderCareerEvent();return;}
  const event=c.events[c.eventIndex];if(!event){c.finished=true;saveData();renderCareer();return;}
+ // Auch bereits gespeicherte, noch nicht gestartete European-Tour-Termine aus älteren Versionen auf das 48er-Format aktualisieren.
+ if(event.series==="et"&&event.status==="upcoming"){event.field=48;event.dist=[11,11,11,11,13,15];event.format="legs";}
  const player=c.playerData||data.players.find(p=>p.id===c.playerId)||{id:c.playerId,name:c.playerName,avg:75,country:c.nationality};
  const entrants=careerField(event,player);
- let rounds=[careerMakeRound(entrants)];
- c.current={eventId:event.id,eventIndex:c.eventIndex,round:0,rounds,participants:entrants,roundName:careerRoundName(event.field,1),userWon:false};
+ let rounds,byePlayers=[];
+ if(event.series==="et"&&event.field===48){
+  const seeded=entrants.filter(p=>p.etSeeded),unseeded=entrants.filter(p=>!p.etSeeded);
+  if(seeded.length!==16||unseeded.length!==32)throw new Error("European-Tour-Feld fehlerhaft: Es werden 16 gesetzte und 32 ungesetzte Spieler benötigt.");
+  byePlayers=seeded;rounds=[careerMakeRound(unseeded)];
+ }else rounds=[careerMakeRound(entrants)];
+ c.current={eventId:event.id,eventIndex:c.eventIndex,round:0,rounds,participants:entrants,byePlayers,roundName:careerRoundName(event.field,1),userWon:false};
  event.status="in progress";saveData();advanceCareerRound();
 }
 function careerRandomNormal(mean,sd){
@@ -4969,7 +5447,7 @@ function careerRandomNormal(mean,sd){
  return mean+Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)*sd;
 }
 function careerSimScoringVisit(player){
- const avg=Math.max(35,Math.min(125,Number(player?.avg)||75));
+ const avg=Math.max(35,Math.min(110,Number(player?.avg)||75));
  const rows=[
   {avg:65,w:[.002,.025,.105,.18,.688]},
   {avg:75,w:[.005,.045,.18,.22,.55]},
@@ -4990,18 +5468,24 @@ function careerSimScoringVisit(player){
  return Math.max(0,Math.min(180,Math.round(careerRandomNormal(base,spread))));
 }
 function careerSimVisit(player,remaining,totals){
- const targetAvg=Math.max(35,Math.min(125,Number(player?.avg)||75));
+ const targetAvg=Math.max(35,Math.min(110,Number(player?.avg)||75));
  const spread=Math.max(7,Math.min(38,Number(player?.spread)||18));
- const finishSkill=Math.max(.08,Math.min(.72,.24+(targetAvg-70)*.003+(Number(player?.finish)||0)*.12));
+ // Finish und Doppelstärke wirken pro tatsächlich geworfenem Dart auf Doppel.
+ // So entsprechen Trefferquote und Spielsimulation derselben Berechnung.
+ const finishSkill=Math.max(.06,Math.min(.72,.24+(targetAvg-70)*.003+(Number(player?.finish)||0)*.12+(Number(player?.doubleSkill)||0)));
  const before=remaining;
  let visitScore=0,usedDarts=3,checkout=false;
  if(before<=170&&before>=2){
   const routeDifficulty=before<=40?1:before<=80?.88:before<=120?.76:.64;
   const attemptDarts=before<=40?1:before<=80?2:3;
   totals.checkoutAttempts+=attemptDarts;
-  if(Math.random()<finishSkill*routeDifficulty){
-   checkout=true;visitScore=before;usedDarts=Math.max(1,Math.min(attemptDarts,Math.ceil(Math.random()*attemptDarts)));
-   totals.checkoutHits++;totals.checkoutDarts+=usedDarts;totals.highCheckout=Math.max(totals.highCheckout,before);
+  let hitOnDart=0;
+  for(let dart=1;dart<=attemptDarts;dart++){
+   if(Math.random()<finishSkill*routeDifficulty){hitOnDart=dart;break;}
+  }
+  if(hitOnDart){
+   checkout=true;visitScore=before;usedDarts=hitOnDart;
+   totals.checkoutHits++;totals.checkoutDarts+=hitOnDart;totals.highCheckout=Math.max(totals.highCheckout,before);
   }else{
    totals.checkoutDarts+=attemptDarts;
    visitScore=careerSimScoringVisit(player);
@@ -5032,17 +5516,31 @@ function careerSimulateLeg(p1,p2,a,b){
  if(strengthA>=strengthB){a.legs++;return 0;}b.legs++;return 1;
 }
 function careerSimScore(p,best,other){
+ const prepareForSimulation=player=>{
+  const simulated={...player};delete simulated._matchOpponentAvg;
+  if(!simulated.isCareerUser){
+   const official=simulated.kind==="pdc"?pdcPlayers.find(entry=>entry[0]===simulated.name):null;
+   if(official)simulated.avg=Number(official[1])+careerPlayerFormModifier(simulated.id);
+  }
+  // Alle Teilnehmer – einschließlich des eigenen Karriere-Spielers – durchlaufen
+  // dieselbe Niveau-/Tagesform-Berechnung mit identischer Referenz und Gewichtung.
+  // Der persönliche Basis-Average bleibt die individuelle Stärke.
+  simulated._simulationKind="careerSim";
+  simulated.avg=adjustedOpponentAverage(simulated,Number(simulated.avg)||70);
+  return simulated;
+ };
+ const simP=prepareForSimulation(p),simOther=prepareForSimulation(other);
  const winLegs=Math.ceil(Number(best||1)/2),a=careerNewSimTotals(),b=careerNewSimTotals();
  let guard=0;
- while(a.legs<winLegs&&b.legs<winLegs&&guard++<2*winLegs+8)careerSimulateLeg(p,other,a,b);
+ while(a.legs<winLegs&&b.legs<winLegs&&guard++<2*winLegs+8)careerSimulateLeg(simP,simOther,a,b);
  const stats=x=>({average:Number((x.darts?x.points/x.darts*3:0).toFixed(2)),max180:x.max180,max140:x.max140,max100:x.max100,
-  highCheckout:x.highCheckout||0,checkoutPct:x.checkoutDarts?Math.round(x.checkoutHits/x.checkoutDarts*100):0,
+  highCheckout:x.highCheckout||0,checkoutPct:x.checkoutDarts?Math.round(x.checkoutHits/x.checkoutDarts*100):0,doubleAttempts:x.checkoutDarts||0,doubleHits:x.checkoutHits||0,
   first9Average:Number((x.first9Darts?x.first9Points/x.first9Darts*3:0).toFixed(2)),darts:x.darts,points:x.points});
  return {a:a.legs,b:b.legs,stats:{a:stats(a),b:stats(b)}};
 }
 function careerSimulatedStats(player,legsPlayed){
- const avgBase=Math.max(35,Math.min(115,Number(player.avg)||75));
- const average=Math.max(25,Math.min(125,avgBase+(Math.random()-.5)*18));
+ const avgBase=Math.max(35,Math.min(110,Number(player.avg)||75));
+ const average=Math.max(25,Math.min(110,avgBase+(Math.random()-.5)*18));
  const legs=Math.max(1,Number(legsPlayed)||1);
  const max180=Math.max(0,Math.round((average-48)/30*legs*(.35+Math.random()*.9)));
  const highCheckout=Math.random()<.08?0:Math.min(170,Math.max(20,Math.round((35+Math.random()*135)/5)*5));
@@ -5064,6 +5562,68 @@ function showCareerSimulationResult(match,event){
  box.classList.add("show");
 }
 function closeCareerSimulationResult(){document.getElementById("careerResultModal")?.classList.remove("show");}
+function awardCareerDevelopment(match,actualPlayerStats=null){
+ const c=data.career;
+ if(!c||c.careerDevelopmentVersion!==1||!match||match.careerGrowthAwarded)return;
+ const isUserMatch=match.a?.id===c.playerId||match.b?.id===c.playerId;
+ if(!isUserMatch)return;
+ match.careerGrowthAwarded=true;
+ const userIsA=match.a?.id===c.playerId;
+ const won=match.winner?.id===c.playerId;
+ const simulated=match.result?.stats?.[userIsA?"a":"b"]||null;
+ const raw=actualPlayerStats||null;
+ const average=Number(raw?.visits?raw.points/raw.visits*3:simulated?.average);
+ const doubleAttempts=Number(raw?.doubleAttempts??simulated?.doubleAttempts??0)||0;
+ const doubleHits=Number(raw?.doubleHits??simulated?.doubleHits??0)||0;
+ const checkoutPct=doubleAttempts>0?doubleHits/doubleAttempts*100:Number(simulated?.checkoutPct)||0;
+ const progress=c.careerDevelopment||(c.careerDevelopment={matches:0,wins:0,averageSum:0,averageCount:0,bestAverage:0,doubleAttempts:0,doubleHits:0,checkoutSkill:0,doubleSkill:0,averageGains:0});
+ progress.matches++;
+ if(won)progress.wins++;
+ if(Number.isFinite(average)&&average>0){progress.averageSum+=average;progress.averageCount++;progress.bestAverage=Math.max(Number(progress.bestAverage)||0,average);}
+ progress.doubleAttempts+=doubleAttempts;progress.doubleHits+=doubleHits;
+ const current=Number(c.playerData?.avg)||Number(c.careerStartAverage)||getGlobalOpponentAverage()+2.5;
+ // Diminishing returns: je höher der Average, desto kleiner der Zuwachs.
+ // Zusätzlich maximal +2,5 Average-Punkte pro Saison.
+ const seasonGain=Number(progress.seasonAverageGains)||0;
+ const headroom=Math.max(0,2.5-seasonGain);
+ const diminishing=Math.max(.12,Math.min(1,(110-current)/35));
+ let requestedGain=won?.035*diminishing:0;
+ if(Number.isFinite(average)&&average>0){
+  if(average>=current+5)requestedGain+=.025*diminishing;
+  else if(average>=current)requestedGain+=.012*diminishing;
+ }
+ const avgGain=Math.min(headroom,requestedGain);
+ const improved=Math.min(110,Math.round((current+avgGain)*100)/100);
+ c.playerData=c.playerData||{id:c.playerId,name:c.playerName};
+ c.playerData.avg=improved;
+ if(avgGain>0){progress.averageGains+=avgGain;progress.seasonAverageGains=seasonGain+avgGain;}
+ // Checkout- und Doppelstärke teilen sich ein kleines, begrenztes Entwicklungsbudget.
+ // Insgesamt höchstens +0,05 über beide Startwerte, davon maximal +0,015 pro Saison.
+ normalizeCareerSkillProgress(c);
+ const dev=progress;
+ const baseFinish=Number(dev.startFinish)||0,baseDouble=Number(dev.startDoubleSkill)||0;
+ const usedTotal=Math.max(0,(Number(c.playerData.finish)||baseFinish)-baseFinish)+Math.max(0,(Number(c.playerData.doubleSkill)||baseDouble)-baseDouble);
+ const usedSeason=Number(dev.seasonSkillGain)||0;
+ let skillBudget=Math.max(0,Math.min(.05-usedTotal,.015-usedSeason));
+ if(skillBudget>0&&checkoutPct>=35&&doubleAttempts>=3){
+  const gain=Math.min(.001,skillBudget);c.playerData.finish=Number(((Number(c.playerData.finish)||baseFinish)+gain).toFixed(4));progress.checkoutSkill=(Number(progress.checkoutSkill)||0)+gain;skillBudget-=gain;dev.seasonSkillGain=usedSeason+gain;
+ }
+ if(skillBudget>0&&doubleAttempts>=3&&doubleHits/doubleAttempts>=.35){
+  const gain=Math.min(.001,skillBudget);c.playerData.doubleSkill=Number(((Number(c.playerData.doubleSkill)||baseDouble)+gain).toFixed(4));progress.doubleSkill=(Number(progress.doubleSkill)||0)+gain;dev.seasonSkillGain=(Number(dev.seasonSkillGain)||usedSeason)+gain;
+ }
+ dev.totalSkillGain=Number((Math.max(0,(Number(c.playerData.finish)||baseFinish)-baseFinish)+Math.max(0,(Number(c.playerData.doubleSkill)||baseDouble)-baseDouble)).toFixed(4));
+ // Bereits ausgeloste Turnierteilnehmer und kommende Runden auf den neuen Stand setzen.
+ const update=p=>{if(p&&p.id===c.playerId){p.avg=improved;p.finish=c.playerData.finish;p.doubleSkill=c.playerData.doubleSkill;}};
+ (c.current?.participants||[]).forEach(update);
+ (c.current?.rounds||[]).flat().forEach(m=>{update(m.a);update(m.b);if(m.winner)update(m.winner);});
+ (c.qschool?.active?.rounds||[]).flat().forEach(m=>{update(m.a);update(m.b);if(m.winner)update(m.winner);});
+}
+function renderCareerDevelopmentPanel(c){
+ const d=c.careerDevelopment||{matches:0,wins:0,averageSum:0,averageCount:0,bestAverage:0,doubleAttempts:0,doubleHits:0,checkoutSkill:0,doubleSkill:0,averageGains:0};
+ const avg=d.averageCount?d.averageSum/d.averageCount:0;
+ const doubles=d.doubleAttempts?d.doubleHits/d.doubleAttempts*100:0;
+ return `<div class="card"><h3>📈 Deine Spielerentwicklung</h3><div class="stat-grid"><div class="stat">Karrierespiele<strong>${d.matches||0}</strong><small>${d.wins||0} Siege</small></div><div class="stat">Match-Average<strong>${avg?avg.toFixed(2):"–"}</strong><small>Durchschnitt aller erfassten Spiele</small></div><div class="stat">Bester Match-Average<strong>${d.bestAverage?(Number(d.bestAverage)).toFixed(2):"–"}</strong></div><div class="stat">Doppelquote<strong>${d.doubleAttempts?doubles.toFixed(1)+"%":"–"}</strong><small>${d.doubleHits||0} Treffer / ${d.doubleAttempts||0} Versuche</small></div></div><p class="muted">Dein aktueller Karriere-Average steigt durch Siege und starke Matchleistungen. Checkout- und Doppelstärke entwickeln sich separat. Entwicklung bisher: +${(Number(d.averageGains)||0).toFixed(2)} Average.</p></div>`;
+}
 function simulateCareerMatch(mid){
  const c=data.career,cur=c?.current;
  if(!cur)return;
@@ -5079,7 +5639,7 @@ function simulateCareerMatch(mid){
  m.status="done";
  m.result={...sc,simulated:true};
  m.winner=sc.a>sc.b?m.a:m.b;
- if(m.winner.id!==c.playerId)cur.userEliminated=true;
+ if(m.winner.id!==c.playerId)cur.userEliminated=true;awardCareerDevelopment(m);
  saveData();
  // The user's match is now definitively completed. All remaining AI matches
  // in the round are resolved before the next round is created.
@@ -5104,7 +5664,7 @@ function simulateCareerTournament(){
    if(m.status!=="pending")continue;
    const sc=careerSimScore(m.a,best,m.b);
    m.status="done";m.result=sc;m.winner=sc.a>sc.b?m.a:m.b;
-   if((m.a.isCareerUser||m.b.isCareerUser)&&m.winner.id!==data.career.playerId)cur.userEliminated=true;
+   if(m.a.isCareerUser||m.b.isCareerUser){if(m.winner.id!==data.career.playerId)cur.userEliminated=true;awardCareerDevelopment(m);}
   }
   saveData();
   finishCareerRound();
@@ -5118,7 +5678,9 @@ function completeCareerMatch(winnerIndex){
  const p1=game.players[0],p2=game.players[1],winner=game.players[winnerIndex];
  const scoreById={[p1.id]:p1.legs,[p2.id]:p2.legs};
  m.status="done";m.result={a:scoreById[m.a.id],b:scoreById[m.b.id]};m.winner=winner.id===m.a.id?{...m.a}:{...m.b};
- if(winner.id!==c.playerId){cur.userEliminated=true;finishCareerRound();return;}
+ if(winner.id!==c.playerId)cur.userEliminated=true;
+ awardCareerDevelopment(m,game.players.find(p=>p.id===c.playerId));
+ if(winner.id!==c.playerId){finishCareerRound();return;}
  advanceCareerRound();
 }
 function finishCareerRound(){
@@ -5126,9 +5688,143 @@ function finishCareerRound(){
  const matches=cur.rounds[cur.round];
  let winners=matches.map(m=>m.winner).filter(Boolean);
  if(winners.length===1){finishCareerEvent(winners[0].id);return;}
+ if(cur.byePlayers?.length){winners=[...winners,...cur.byePlayers];cur.byePlayers=[];}
  if(!isPowerOfTwo(winners.length)){console.error("Ungültige Siegerzahl im Karriere-Turnier",winners.length);return;}
  cur.round++;cur.rounds.push(careerMakeRound(winners));saveData();advanceCareerRound();
 }
+// PDC 2027 ProTour prize money. Index 0 = winner; following indices are elimination rounds.
+// PC first-round losers receive no prize money. ET uses a 48-player field with 16 seeded byes.
+const CAREER_OOM_PRIZE_TABLE={
+ pro:[15000,10000,6500,4000,3000,2000,1250,0],
+ et:[35000,15000,10000,8000,5000,3500,2000]
+};
+// Vorläufiger Startbestand der Order of Merit für neue Karrieren 2027.
+// Grundlage: veröffentlichter Ranglistenstand vom 16.12.2026 sowie die PDPA-Liste
+// der Spieler im zweiten Tourkartenjahr. Die endgültige Top-64-Zuordnung wird
+// nach Abschluss der WM 2026/27 aktualisiert. Beträge in GBP.
+const CAREER_2027_START_PRIZE={
+ // Top 64 – Ranglistenstand 16.12.2026
+ "Luke Littler":2472500,"Gian van Veen":1141250,"Gerwyn Price":999500,
+ "Luke Humphries":949500,"Jonny Clayton":726750,"Ross Smith":692000,
+ "James Wade":678000,"Wessel Nijman":609250,"Martin Schindler":598000,
+ "Ryan Searle":591000,"Nathan Aspinall":589000,"Josh Rock":584250,
+ "Danny Noppert":577000,"Stephen Bunting":537750,"Gary Anderson":529500,
+ "Kevin Doets":506750,"Jermaine Wattimena":501000,"Michael van Gerwen":499500,
+ "Luke Woodhouse":498000,"Krzysztof Ratajski":492750,"Chris Dobey":490000,
+ "Damon Heta":423750,"Rob Cross":404250,"Dirk van Duijvenbode":403750,
+ "Cameron Menzies":390000,"Niels Zonneveld":383750,"Andrew Gilding":359500,
+ "Ryan Joyce":345250,"Niko Springer":305750,"William O’Connor":299000,
+ "Daryl Gurney":284500,"Joe Cullen":282500,"Dave Chisnall":280250,
+ "Justin Hood":230500,"Michael Smith":225250,"Mike De Decker":224250,
+ "Karel Sedlacek":220500,"Sebastian Bialecki":211250,"Ricardo Pietreczko":207250,
+ "Gabriel Clemens":202000,"Kim Huybrechts":196500,"Jeffrey de Graaf":187000,
+ "Peter Wright":185000,"James Hurrell":181500,"Mickey Mansell":171250,
+ "Callan Rydz":170250,"Ricky Evans":167000,"Bradley Brooks":170250,"Raymond van Barneveld":166500,
+ "Brendan Dolan":163250,"Scott Williams":161750,"Alan Soutar":161500,
+ "Mensur Suljovic":159250,"Madars Razma":158750,"Connor Scutt":155750,
+ "Richard Veenstra":148750,"Keane Barry":147000,"Max Hopp":145250,
+ "Lukas Wenig":144500,"Maik Kuivenhoven":141250,"Ritchie Edhouse":138000,
+ "Ian White":137250,"Cristo Reyes":136250,"Cameron Crabtree":127750,
+ // Zweites Tourkartenjahr – nur Spieler außerhalb der Top 64 ergänzen.
+ // Wo der 16.12.-Snapshot keinen Eintrag enthält, werden die zuletzt belegten
+ // Beträge der Rangliste vom 29.11.2026 ergänzt. Top-64-Beträge haben Vorrang.
+ "Beau Greaves":126750,"Tom Sykes":116250,
+"Darius Labanauskas":68250,
+"Jimmy van Schie":61250,"Alexander Merkx":57000,
+ "Owen Bates":52500,"Adam Gawlas":52000,"Jurjen van der Velde":50000,
+ "Jeffrey de Zwaan":49000,"Shane McGuirk":39250,"Chris Landman":30750,
+ "Mervyn King":30250,"Stephen Burton":32250,"David Sharp":32500,
+ "Tyler Thorpe":28250,"Sietse Lap":24500,"Niall Culleton":24000,
+ "Adam Leek":22500,"Matthias Ehlers":1250,"Benjamin Pratnemer":29750,
+ "Pascal Rupprecht":12250,"Rhys Griffin":19250,"Carl Sneyd":21750,
+ "Charlie Manby":78250,"Samuel Price":14000,"Stephen Rosney":19500,
+ "Filip Bereza":3750,"Arno Merk":21500,"Jeffrey Sparidaans":28250,
+ "Yorick Hofkens":12500,"Marvin Kraft":11500,"Stefan Bellmont":22500
+};
+function career2027StartPrize(name){
+ const key=String(name||"").trim();
+ if(Object.prototype.hasOwnProperty.call(CAREER_2027_START_PRIZE,key))return CAREER_2027_START_PRIZE[key];
+ const aliases={"William O’Connor":"William O’Connor","William O'Connor":"William O’Connor","Karel Sedláček":"Karel Sedlacek","Dimitri van den Bergh":"Dimitri Van den Bergh"};
+ const mapped=aliases[key]||key;
+ return Object.prototype.hasOwnProperty.call(CAREER_2027_START_PRIZE,mapped)?CAREER_2027_START_PRIZE[mapped]:0;
+}
+function seedCareerOomStartingBalances(c){
+ if(!c||c.oomVersion!==2)return false;
+ c.oomPlayers=c.oomPlayers&&typeof c.oomPlayers==="object"?c.oomPlayers:{};
+ c.oomHistory=c.oomHistory&&typeof c.oomHistory==="object"&&!Array.isArray(c.oomHistory)?c.oomHistory:{};
+ const startDate="2027-01-04T00:00:00.000Z";let changed=false;
+ for(let i=0;i<pdcPlayers.length;i++){
+  const name=pdcPlayers[i][0],id="career_pdc_"+i,amount=career2027StartPrize(name);
+  if(!c.oomPlayers[id]){c.oomPlayers[id]={n:name,c:pdcCountry(name)||"Unbekannt"};changed=true;}
+  if(!Array.isArray(c.oomHistory[id]))c.oomHistory[id]=[];
+  // Fehlende Startwerte nach einer alten/teilweise leeren Speicherung nachtragen,
+  // aber niemals echte Turnierergebnisse oder bereits vorhandene Startwerte duplizieren.
+  if(amount>0&&!c.oomHistory[id].some(entry=>String(entry?.[0]||"")===startDate)){
+   c.oomHistory[id].push([startDate,0,amount]);changed=true;
+  }
+ }
+ c.oomStartSeeded=true;c.oomStartDate=startDate;
+ c.oomStartSource="Ranglistenstand 16.12.2026; fehlende Zweitjahr-Beträge 29.11.2026; PDPA-Zweitjahr-Liste";
+ if(changed&&typeof saveData==="function")saveData();
+ return changed;
+}
+function careerEventDateISO(event){
+ const months={januar:0,februar:1,maerz:2,märz:2,april:3,mai:4,juni:5,juli:6,august:7,september:8,oktober:9,november:10,dezember:11};
+ const dateText=String(event?.date||"");
+ const re=/(\d{1,2})\.\s*(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*(20\d{2})?/gi;
+ let match,last=null;while((match=re.exec(dateText))!==null)last=match;
+ if(!last)return new Date().toISOString();
+ const year=Number(last[3]||dateText.match(/20\d{2}/)?.[0]||2027);
+ const month=months[last[2].toLowerCase()];
+ return new Date(Date.UTC(year,month,Number(last[1]),23,59,59)).toISOString();
+}
+function careerOomAsOfDate(c){
+ const previous=c?.events?.[c.eventIndex-1];
+ if(previous&&(previous.status==="completed"||previous.status==="skipped"))return careerEventDateISO(previous);
+ const next=c?.events?.[c.eventIndex];
+ if(next)return careerEventDateISO(next);
+ const done=(c?.events||[]).filter(e=>e.status==="completed"||e.status==="skipped");
+ return done.length?careerEventDateISO(done[done.length-1]):new Date().toISOString();
+}
+function careerOomRows(c){
+ compactCareerData(c);seedCareerOomStartingBalances(c);
+ const rows=new Map(),asOf=new Date(careerOomAsOfDate(c)).getTime(),windowMs=104*7*24*60*60*1000;
+ // Gesamtes aktives PDC-Feld aufführen, auch wenn einzelne Spieler noch kein Preisgeld haben.
+ for(let i=0;i<pdcPlayers.length;i++){
+  const name=pdcPlayers[i][0],id="career_pdc_"+i;
+  rows.set(id,{id,name,country:pdcCountry(name)||"Unbekannt",paid:0,ranking:0,events:0});
+ }
+ if(c?.playerId&&!rows.has(c.playerId))rows.set(c.playerId,{id:c.playerId,name:c.playerName||c.playerData?.name||"Dein Spieler",country:c.nationality||"Unbekannt",paid:0,ranking:0,events:0});
+ for(const [key,entries] of Object.entries(c?.oomHistory||{})){
+  const identity=c.oomPlayers?.[key]||{};
+  let row=rows.get(key)||{id:key,name:identity.n||key,country:identity.c||"Unbekannt",paid:0,ranking:0,events:0};
+  for(const entry of entries||[]){
+   const stamp=new Date(entry[0]).getTime();
+   if(!Number.isFinite(stamp)||stamp>asOf||stamp<=asOf-windowMs)continue;
+   row.paid+=Number(entry[1])||0;row.ranking+=Number(entry[2])||0;row.events++;
+  }
+  rows.set(key,row);
+ }
+ return [...rows.values()].sort((a,b)=>b.ranking-a.ranking||b.paid-a.paid||a.name.localeCompare(b.name));
+}
+function careerOomExpiringSummary(c){
+ const asOf=new Date(careerOomAsOfDate(c)).getTime(),windowMs=104*7*24*60*60*1000;
+ const nextYear=asOf+365*24*60*60*1000;
+ let next90=0,next365=0;
+ for(const entries of Object.values(c?.oomHistory||{}))for(const entry of entries||[]){
+  const earned=new Date(entry[0]).getTime(),amount=Number(entry[2])||0;
+  if(!Number.isFinite(earned)||amount<=0)continue;
+  const expiry=earned+windowMs;
+  if(expiry>asOf&&expiry<=nextYear){next365+=amount;if(expiry<=asOf+90*24*60*60*1000)next90+=amount;}
+ }
+ return {next90,next365};
+}
+function renderCareerOrderOfMerit(c){
+ seedCareerOomStartingBalances(c);
+ const rows=careerOomRows(c),mine=rows.findIndex(r=>r.id===c.playerId),asOf=new Date(careerOomAsOfDate(c)),expiring=careerOomExpiringSummary(c);
+ return `<div class="stat-grid"><div class="stat">Dein rankingrelevantes Preisgeld<strong>£${(rows.find(r=>r.id===c.playerId)?.ranking||0).toLocaleString("de-DE")}</strong></div><div class="stat">Dein ausgezahltes Preisgeld<strong>£${(rows.find(r=>r.id===c.playerId)?.paid||0).toLocaleString("de-DE")}</strong></div><div class="stat">Ranglisten-Stichtag<strong>${asOf.toLocaleDateString("de-DE")}</strong><small>Rollierende 104 Wochen</small></div><div class="stat">Fällt in 90 Tagen heraus<strong>£${expiring.next90.toLocaleString("de-DE")}</strong><small>Ranglisten-Preisgeld aller Spieler</small></div><div class="stat">Fällt in 12 Monaten heraus<strong>£${expiring.next365.toLocaleString("de-DE")}</strong><small>Ranglisten-Preisgeld aller Spieler</small></div></div><p class="muted">Verteidigungsdruck: Diese Beträge verlassen innerhalb der angegebenen Zeiträume die rollierende Rangliste. Sie werden nicht abgezogen, sondern laufen automatisch nach 104 Wochen aus.</p><div class="table-wrap"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Ranking-Preisgeld</th><th>Ausgezahlt</th></tr></thead><tbody>${rows.slice(0,20).map((r,i)=>`<tr ${r.id===c.playerId?'style="font-weight:bold;background:#c9f0d9;color:#173b2b"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td>£${r.ranking.toLocaleString("de-DE")}</td><td>£${r.paid.toLocaleString("de-DE")}</td></tr>`).join("")||`<tr><td colspan="4">Noch keine rankingrelevanten Ergebnisse</td></tr>`}</tbody></table></div>${mine>=20?`<p class="good">Dein aktueller Rang: ${mine+1}. Platz</p>`:""}<p class="muted">Startbestand: vorläufiger Ranglistenstand vom 16.12.2026 für Top 64 und Spieler im zweiten Tourkartenjahr. Der Startbestand wird getrennt von ausgezahltem Preisgeld geführt und nach 104 Wochen ab Saisonstart entfernt. Berücksichtigt werden zunächst Players Championship und European Tour.</p>`;
+}
+
 function finishCareerEvent(championId){
  const c=data.career,cur=c.current,event=c.events[cur.eventIndex],series=event.series;
  const champion=championId===c.playerId;
@@ -5136,10 +5832,9 @@ function finishCareerEvent(championId){
  const playerResults=[];
  for(const entrant of (cur.participants||[])){
   const totalRounds=Math.round(Math.log2(event.field));
-  let tier=totalRounds;
+  let tier=totalRounds,eliminatedAt=-1;
   if(entrant.id===c.playerId&&champion)tier=0;
   else{
-   let eliminatedAt=-1;
    for(let ri=0;ri<cur.rounds.length;ri++){
     const match=cur.rounds[ri].find(m=>(m.a.id===entrant.id||m.b.id===entrant.id)&&m.status==="done");
     if(match&&match.winner?.id!==entrant.id){eliminatedAt=ri;break;}
@@ -5148,8 +5843,22 @@ function finishCareerEvent(championId){
    else if(cur.rounds[cur.rounds.length-1]?.some(m=>m.winner?.id===entrant.id))tier=0;
   }
   const pts=careerPoints(series,tier);
+  let paid=null,ranking=null;
+  if(c.oomVersion===2&&(series==="pro"||series==="et")){
+   const prizeTable=CAREER_OOM_PRIZE_TABLE[series];
+   paid=Number(prizeTable[Math.min(tier,prizeTable.length-1)]||0);
+   const firstPlayedRound=entrant.etSeeded?1:0;
+   const firstMatchLoss=eliminatedAt===firstPlayedRound;
+   const rankingEligible=!(series==="et"&&entrant.prequalified&&firstMatchLoss);
+   ranking=rankingEligible?paid:0;
+  }
   c.formHistory=c.formHistory||[];
-  c.formHistory.push({id:entrant.id,name:entrant.name,country:entrant.country||"Unbekannt",event:event.name,series,tier,points:pts,season:c.season,date:new Date().toISOString()});
+  const formRow={id:entrant.id,name:entrant.name,country:entrant.country||"Unbekannt",event:event.name,series,tier,points:pts,season:c.season,date:c.oomVersion===2?careerEventDateISO(event):new Date().toISOString()};
+  if(c.oomVersion===2&&(series==="pro"||series==="et")){formRow.paid=paid;formRow.ranking=ranking;}
+  c.formHistory.push(formRow);
+  if(c.oomVersion===2&&(series==="pro"||series==="et"))addCareerOomRecord(c,entrant,formRow.date,paid,ranking);
+  updateCareerStats(c,entrant,pts,tier);
+  updatePdcCareerArchive(entrant,pts,tier);
   const table=c.rankingTables[series];
   if(!table[entrant.id])table[entrant.id]={id:entrant.id,name:entrant.name,points:0};
   table[entrant.id].points+=pts;
@@ -5157,21 +5866,14 @@ function finishCareerEvent(championId){
  }
  const mine=playerResults[0]||{tier:totalRounds-cur.round,pts:careerPoints(series,totalRounds-cur.round)};
  const place=mine.tier,points=mine.pts;
- // Dauerhafte Saisonhistorie: bleibt auch nach einem Neustart der nächsten Karriere erhalten.
+ // Kompaktes Formarchiv und ewige Rangliste: keine vollständigen Turnierkopien.
+ compactCareerData(c);
  data.pdcArchive=data.pdcArchive||{careerResults:[],eventWinners:[],seasons:[],retirements:[]};
- data.pdcArchive.careerResults=data.pdcArchive.careerResults||[];
  data.pdcArchive.eventWinners=data.pdcArchive.eventWinners||[];
- const eventStamp=`${c.season||2027}|${event.name}|${c.playerId}`;
- if(!data.pdcArchive.careerResults.some(x=>(x.stamp||"").startsWith(eventStamp+"|"))){
-  for(const entrant of (cur.participants||[])){
-   const row=c.formHistory.find(x=>x.id===entrant.id&&x.event===event.name&&x.season===c.season);
-   if(row)data.pdcArchive.careerResults.push({...row,stamp:eventStamp+"|"+entrant.id});
-  }
-  if(championPlayer)data.pdcArchive.eventWinners.push({season:c.season||2027,event:event.name,name:championPlayer.name,id:championPlayer.id,country:championPlayer.country||"Unbekannt",date:new Date().toISOString()});
- }
+ if(championPlayer&&!data.pdcArchive.eventWinners.some(x=>x.season===(c.season||2027)&&x.event===event.name))data.pdcArchive.eventWinners.push({season:c.season||2027,event:event.name,name:championPlayer.name,id:championPlayer.id,country:championPlayer.country||"Unbekannt",date:careerEventDateISO(event)});
  event.status="completed";event.place=place;event.points=points;
  c.rankings[series]=(c.rankings[series]||0)+points;
- c.history.push({name:event.name,series,place,points,skipped:false});
+ c.history.push({name:event.name,series,place,points,skipped:false,season:c.season});
  c.current=null;c.eventIndex++;
  if(c.eventIndex>=c.events.length){
   c.finished=true;
@@ -5179,11 +5881,90 @@ function finishCareerEvent(championId){
   data.pdcArchive.seasons=data.pdcArchive.seasons||[];
   if(!data.pdcArchive.seasons.some(x=>x.playerId===c.playerId&&x.season===c.season))data.pdcArchive.seasons.push({playerId:c.playerId,playerName:c.playerName,season:c.season,points:Object.values(c.rankings||{}).reduce((a,b)=>a+(Number(b)||0),0),titles:(c.history||[]).filter(x=>x.place===0).length,events:(c.history||[]).length,finishedAt:new Date().toISOString()});
  }
- saveData();renderCareer();
- if(championPlayer)showTrophyModal(championPlayer.name,event.name);
- if(!champion)alert(`Turnier beendet. Du erhältst ${points.toLocaleString("de-DE")} Ranglistenpunkte für deine Platzierung.`);
+ saveData();
+ if(!careerBulkSimulating){renderCareer();if(championPlayer)showTrophyModal(championPlayer.name,event.name);if(!champion)alert(`Turnier beendet. Du erhältst ${points.toLocaleString("de-DE")} Ranglistenpunkte für deine Platzierung.`);}
 }
 
+async function simulateEntireCareerSeason(){
+ const c=data.career;if(!c||c.finished||c.retired||c.tourCard===false||careerSeasonSimulationRunning)return;
+ const remaining=c.events.length-c.eventIndex+(c.current?1:0);
+ if(!confirm(`Möchtest du die gesamte restliche Saison ${c.season} automatisch simulieren? Dabei werden alle noch offenen Turniere übersprungen und deine Ergebnisse, Entwicklung sowie Ranglisten aktualisiert. Betroffene Partien kannst du danach nicht einzeln nachspielen. (${remaining} Turniere)`))return;
+ careerSeasonSimulationRunning=true;careerBulkSimulating=true;careerBulkSaveDeferred=true;
+ try{
+  let guard=0;
+  while(data.career&&!data.career.finished&&guard++<100){
+   const before=data.career.eventIndex;
+   if(!data.career.current)startCareerEvent();
+   if(data.career.current)simulateCareerTournament();
+   if(data.career.eventIndex===before&&!data.career.finished&&!data.career.current){
+    console.warn("Saisonsimulation angehalten: Turnierindex wurde nicht fortgeschrieben.");break;
+   }
+   // Nach jedem abgeschlossenen Turnier einen kompakten, belastbaren Speicherstand sichern.
+   careerBulkSaveDeferred=false;saveData();careerBulkSaveDeferred=true;
+   // Browser darf Darstellung und Eingaben aktualisieren; verhindert einen langen UI-Block.
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  if(guard>=100)console.warn("Saisonsimulation aus Sicherheitsgründen nach 100 Turnieren beendet.");
+ }catch(err){console.error("Fehler bei der Saisonsimulation",err);alert("Die Saisonsimulation wurde wegen eines Fehlers angehalten. Der letzte Turnierstand wurde gespeichert.");}
+ finally{careerBulkSaveDeferred=false;careerBulkSimulating=false;careerSeasonSimulationRunning=false;saveData();renderCareer();}
+ if(data.career?.finished)alert(`Saison ${data.career.season} abgeschlossen! Du kannst jetzt die nächste Saison starten.`);
+}
+function retireCareer(){
+ const c=data.career;if(!c||!c.finished||c.retired)return;
+ const played=Math.max(1,Number(c.seasonsPlayed||1));
+ if(!confirm(`Möchtest du ${c.playerName} nach Saison ${c.season} wirklich in den Ruhestand schicken? Die Karriere wird beendet. Titel, Preisgeld, Statistiken und Rekorde bleiben erhalten.`))return;
+ c.retired=true;c.retiredAt=new Date().toISOString();c.retirementSeason=Number(c.season||2027);c.seasonsPlayed=played;
+ data.pdcArchive=data.pdcArchive||{careerResults:[],eventWinners:[],seasons:[],retirements:[]};
+ data.pdcArchive.retirements=data.pdcArchive.retirements||[];
+ if(!data.pdcArchive.retirements.some(x=>x.playerId===c.playerId&&x.retirementSeason===c.retirementSeason))data.pdcArchive.retirements.push({playerId:c.playerId,playerName:c.playerName,retirementSeason:c.retirementSeason,seasonsPlayed:played,titles:(c.history||[]).filter(x=>x.place===0).length,events:(c.history||[]).length,retiredAt:c.retiredAt});
+ saveData();renderCareer();
+}
+function finishSeasonWithoutTourCard(){
+ const c=data.career;if(!c||c.tourCard!==false||c.qschool?.status!=="failed"||c.finished||c.retired||c.current)return;
+ if(!confirm("Die Saison ohne Tour Card beenden? Alle noch offenen Pro-Tour- und Major-Turniere werden als ausgelassen markiert. Im nächsten Karrierejahr kannst du erneut zur Q-School antreten."))return;
+ (c.events||[]).slice(c.eventIndex).forEach(e=>{
+  if(e.status==="completed"||e.status==="skipped")return;
+  e.status="skipped";e.place=null;e.points=0;
+  c.history.push({name:e.name,series:e.series,place:null,points:0,skipped:true,season:c.season});
+ });
+ c.eventIndex=(c.events||[]).length;c.current=null;c.finished=true;
+ saveData();renderCareer();
+}
+function startNextCareerSeason(){
+ const c=data.career;if(!c||!c.finished||c.retired)return;
+ c.seasonsPlayed=Math.max(1,Number(c.seasonsPlayed||Number(c.season||2027)-2026));
+ if(c.seasonsPlayed>=30){alert("Das Limit von 30 Saisons ist erreicht. Die Karriere kann nicht weitergeführt werden. Bitte schicke deinen Spieler in den Ruhestand.");return;}
+ const nextYear=Number(c.season||2027)+1;
+ if(!confirm(`Saison ${nextYear} starten? Deine Karriereentwicklung und rollierende 104-Wochen-Rangliste bleiben erhalten. Die Saisonstatistik beginnt neu.${c.tourCard?" Deine Tour-Card-Laufzeit wird geprüft.":" Du kannst erneut an der Q-School teilnehmen."}`))return;
+ (c.history||[]).forEach(h=>{if(h.season==null)h.season=Number(c.season||2027);});
+ // Tour Card läuft über zwei volle Saisons. Bei Ablauf verlängern die Top 64
+ // der allgemeinen 104-Wochen-Order-of-Merit; außerhalb der Top 64 geht es
+ // ohne Tour Card in die nächste Q-School.
+ if(c.tourCard){
+  c.tourCardYears=Math.max(0,Number(c.tourCardYears||1)-1);
+  if(c.tourCardYears<=0){
+   const ranking=careerOomRows(c),rank=ranking.findIndex(r=>r.id===c.playerId)+1;
+   if(rank>0&&rank<=64){c.tourCard=true;c.tourCardStatus="holder";c.tourCardYears=2;c.tourCardRetainedAt=nextYear;}
+   else{c.tourCard=false;c.tourCardStatus="lost";c.tourCardLostAt=nextYear;}
+  }
+ }
+ c.season=nextYear;c.seasonsPlayed=Math.min(30,Number(c.seasonsPlayed||1)+1);c.retired=false;c.eventIndex=0;c.current=null;c.finished=false;
+ c.events=CAREER_EVENT_LIST.map((e,i)=>({...e,name:String(e.name).replace(/2027|2028/g,y=>String(Number(y)+(nextYear-2027))),date:String(e.date||"").replace(/2027|2028/g,y=>String(Number(y)+(nextYear-2027))),id:`career_event_${nextYear}_${i}`,status:"upcoming",place:null,points:0}));
+ c.careerStartAverage=Number(c.playerData?.avg||c.careerStartAverage||75);
+ if(c.careerDevelopment){c.careerDevelopment.seasonAverageGains=0;c.careerDevelopment.seasonSkillGain=0;}
+ if(c.tourCard===false){
+  c.qschool={status:"not-started",region:careerQSchoolRegion(c.nationality),firstStage:null,finalStage:null,active:null,season:nextYear};
+  c.secondaryTour=c.secondaryTour||{challengeEligible:true,developmentEligible:false,challengeEvents:0,developmentEvents:0,challengePoints:0,developmentPoints:0};
+  c.secondaryTour.challengeEligible=true;
+  c.secondaryTour.developmentEligible=c.age!==null&&c.age>=16&&c.age<=23;
+ }else{
+  c.qschool={status:"not-required",region:careerQSchoolRegion(c.nationality),firstStage:null,finalStage:null,active:null,season:nextYear};
+ }
+ c.youthProspects=makeYouthProspects(nextYear);
+ if(c.age!=null)c.age=Number(c.age)+1;
+ c.seasonStartedAt=new Date().toISOString();
+ saveData();renderCareer();
+}
 function careerReset(){if(!confirm("Die gesamte Karriere wirklich löschen und neu starten?"))return;data.career=null;saveData();renderCareer();}
 
 /* Neue Spielmodi und Karriere-Erweiterungen – Version 3.2 */
@@ -5213,6 +5994,19 @@ function startTeamDarts(){
 }
 function renderRivalStats(){const box=document.getElementById("rivalStats"),pid=document.getElementById("rivalPlayer")?.value,ridx=Number(document.getElementById("rivalOpponent")?.value||0);if(!box)return;const p=data.players.find(x=>x.id===pid),op=pdcPlayers[ridx];if(!p||!op){box.innerHTML="";return;}const ms=data.matches.filter(m=>!m.aborted&&((m.player1.id===p.id&&m.player2.name===op[0])||(m.player2.id===p.id&&m.player1.name===op[0]))),wins=ms.filter(m=>m.winnerId===p.id).length;box.innerHTML=`<div class="stat-grid"><div class="stat">Spiele<strong>${ms.length}</strong></div><div class="stat">Siege<strong>${wins}</strong></div><div class="stat">Niederlagen<strong>${ms.length-wins}</strong></div></div>`;}
 function startRivalMatch(){const p=data.players.find(x=>x.id===document.getElementById("rivalPlayer")?.value),idx=Number(document.getElementById("rivalOpponent")?.value||0),entry=pdcPlayers[idx];if(!p||!entry)return alert("Bitte wähle deinen Spieler und einen Rivalen aus.");const opponent={id:"rival_"+idx,name:entry[0],avg:entry[1],spread:22,finish:.25,kind:"pdc"};beginMatch({p1:{...p,kind:"profile"},p2:opponent,type:"rival",score:501,best:Number(document.getElementById("rivalBest")?.value||7),legsPerSet:3,mode:"leg",outRule:"double"});}
+
+/* Gespeicherten globalen Gegner-Average beim Start wiederherstellen. */
+try{
+ const savedRange=localStorage.getItem(OPPONENT_RANGE_KEY);
+ if(savedRange!==null && savedRange!=="") data.opponentAvgRangeStart=Number(savedRange);
+}catch(e){}
+const initialOpponentRange=Math.max(30,Math.min(105,Math.round((Number(data.opponentAvgRangeStart)||70)/5)*5));
+data.opponentAvgRangeStart=initialOpponentRange;
+data.opponentAvgTarget=initialOpponentRange;
+const globalAvgControl=document.getElementById("globalOpponentAvg");
+if(globalAvgControl) globalAvgControl.value=String(initialOpponentRange);
+const globalAvgLabel=document.getElementById("globalOpponentAvgLabel");
+if(globalAvgLabel) globalAvgLabel.textContent=`${initialOpponentRange}–${initialOpponentRange+5}`;
 
 /* Initialisierung */
 
@@ -5245,9 +6039,45 @@ updatePdcTournamentPreset();
 window.addEventListener("load",()=>{
  try{
   const auto=JSON.parse(localStorage.getItem(AUTO_KEY)||"null");
-  if(auto&&(auto.game||auto.training||auto.currentCompetition||(auto.page==="career"&&auto.data?.career))&&confirm("Es gibt einen automatisch gespeicherten, noch laufenden Spielstand. Möchtest du dort weitermachen?"))restoreSession(auto);
+  if(auto&&(auto.game||auto.training||auto.currentCompetition||(auto.page==="career"&&data?.career))&&confirm("Es gibt einen automatisch gespeicherten, noch laufenden Spielstand. Möchtest du dort weitermachen?"))restoreSession(auto);
+  renderStorageUsage();
  }catch(e){}
 });
+
+/* Mobile folding for content cards across all modes. Existing game logic and IDs remain unchanged. */
+(function initMobileSections(){
+ const pageSelector='.page';
+ function titleFor(card,index){
+  const h=card.querySelector(':scope > h3, :scope > h4');
+  if(h&&h.textContent.trim())return h.textContent.trim();
+  const strong=card.querySelector(':scope > strong');
+  if(strong&&strong.textContent.trim())return strong.textContent.trim();
+  return 'Bereich '+(index+1);
+ }
+ function foldCard(card){
+  if(!card||card.closest('details.mobile-fold')||card.closest('.pdc-modal')||card.closest('#careerNextMatchModal,#careerResultModal,#trophyModal'))return;
+  if(card.classList.contains('career-result-card'))return;
+  const page=card.closest(pageSelector);if(!page)return;
+  const parent=card.parentElement;if(!parent||parent.closest('.card'))return;
+  const existing=parent.querySelectorAll(':scope > details.mobile-fold').length;
+  const details=document.createElement('details');details.className='mobile-fold';
+  const summary=document.createElement('summary');summary.textContent=titleFor(card,existing);
+  details.appendChild(summary);parent.insertBefore(details,card);details.appendChild(card);
+  const liveEvent=card.closest('#careerEvent')!==null;
+  details.open=!window.matchMedia('(max-width:700px)').matches||existing===0||liveEvent||card.id==="careerWorldRankCard";
+ }
+ function scan(root=document){root.querySelectorAll?.('.page .card').forEach(foldCard);}
+ function syncForViewport(){
+  if(!window.matchMedia('(max-width:700px)').matches){document.querySelectorAll('.mobile-fold').forEach(d=>d.open=true);}
+ }
+ scan();
+ const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+  if(node.nodeType===1){if(node.matches?.('.card'))foldCard(node);scan(node);}
+ })));
+ document.querySelectorAll(pageSelector).forEach(page=>observer.observe(page,{childList:true,subtree:true}));
+ window.addEventListener('resize',syncForViewport,{passive:true});syncForViewport();
+})();
+
 </script>
 
 <div id="careerNextMatchModal" role="dialog" aria-modal="true"><div class="career-next-card"><div style="font-size:48px">🎯</div><div style="font-size:12px;letter-spacing:2px;font-weight:900;color:#a21e2c">DEIN NÄCHSTES KARRIERESPIEL</div><h2 id="careerNextMatchTitle">Turnier</h2><div id="careerNextMatchPlayers" class="career-next-players">Spieler gegen Spieler</div><p id="careerNextMatchInfo" class="muted">Nächstes Spiel</p><div class="actions" style="justify-content:center"><button id="careerNextMatchStart" class="btn red">Spiel jetzt starten</button><button class="btn light" onclick="closeCareerMatchModal()">Später</button></div></div></div>
@@ -5256,4 +6086,3 @@ window.addEventListener("load",()=>{
 </body>
 
 </html>
-try{const savedRange=localStorage.getItem(OPPONENT_RANGE_KEY);if(savedRange)data.opponentAvgRangeStart=Number(savedRange);}catch(e){}data.opponentAvgRangeStart=Number(data.opponentAvgRangeStart)||70;const globalAvgControl=document.getElementById("globalOpponentAvg");if(globalAvgControl){globalAvgControl.value=String(getGlobalOpponentAverage());document.getElementById("globalOpponentAvgLabel").textContent=getGlobalOpponentAverageRange().label;}const careerAvgControl=document.getElementById("careerOpponentAvg");if(careerAvgControl)careerAvgControl.value=String(getGlobalOpponentAverage());const careerAvgLabel=document.getElementById("careerOpponentAvgLabel");if(careerAvgLabel)careerAvgLabel.textContent=getGlobalOpponentAverageRange().label;
